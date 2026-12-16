@@ -945,11 +945,10 @@ sap.ui.define([
                 };
             } else if (itemsPath === '/ContHeaderToDeductionSet') {
                 newObject = {
-                    category: "",
-                    calculationtype: "",
-                    amount: "0.00",
-                    perc: "0.00",
-                    flg: 'A'
+                    Category: "",
+                    Amount: "0.00",
+                    Perc: "0.00",
+                    Flg: 'A'
                 };
             } else if (itemsPath === '/ContHeaderToDiscountSet') {
                 newObject = {
@@ -980,13 +979,11 @@ sap.ui.define([
                 };
             } else if (itemsPath === '/ContHeaderToSocialInsuranceSet') {
                 newObject = {
-                    category: "",
-                    amount: "0.00",
-                    perc: "0.00",
-                    calculationtype: "",
-                    contractno: "",
-                    // currency: "",
-                    flg: 'A'
+                    // Category: "",
+                    Amount: "0.00",
+                    Perc: "0.00",
+                    CalculationType: "",
+                    Flg: 'A'
                 };
             }
             else if (itemsPath === '/ContHeaderToVatSet') {
@@ -1013,12 +1010,11 @@ sap.ui.define([
                 };
             } else if (itemsPath === '/ContHeaderToMosSet') {
                 newObject = {
-                    itemno: "",
-                    category: "",
-                    quotation: "",
-                    divisionno: "",
-                    perc: "0.00",
-                    flg: "A",
+                    Category: "",
+                    Quotation: "",
+                    DivisionNo: "",
+                    Perc: "0.00",
+                    Flg: "A",
                 };
             }
             var aEntitySet = dataModel.getProperty(itemsPath) || [];
@@ -1138,6 +1134,9 @@ sap.ui.define([
                 DistributionChannel: oData.distributionChannel || "",
                 Division: oData.division || "",
                 Currency: oData.currency || "",
+                SignOffDate: new Date(oData.signOffDate),
+                ValidFrom: new Date(oData.validFrom),
+                ValidTo: new Date(oData.validTo),
 
                 // Related tables
                 ContHeaderToDWPRDIVNav: oData.ContHeaderToDWPRDIVSet || [],
@@ -1240,6 +1239,17 @@ sap.ui.define([
                     oController._bindJSONModel();
                 }
             });
+        },
+
+        onValidFromToChange: function (oEvent) {
+            var oData = this.getView().getModel("localJson").getData();
+            var validFrom = oData.validFrom;
+            var validTo = oData.validTo;
+
+            if (validFrom && validTo && validFrom > validTo) {
+                sap.m.MessageToast.show("Valid To must be greater than Valid From");
+                oEvent.getSource().setValue("");
+            }
         },
 
     });

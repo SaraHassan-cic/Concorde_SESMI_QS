@@ -88,6 +88,7 @@
                                             />
 
                                             <DatePicker
+                                                enabled="{= ${localJson>/editable} === true }"
                                                 value="{localJson>orderdate}"
                                                 displayFormat="dd-MM-yyyy"
                                                 valueFormat="yyyy-MM-dd"
@@ -95,6 +96,7 @@
 
 
                                             <MultiComboBox
+                                                enabled="{= ${localJson>/editable} === true }"
                                                 items="{path: '/ValueHelpSet',
                                             filters: [{path: 'ValueHelpType', operator: 'EQ', value1: 'MONTHS'}]}"
                                                 selectedKeys="{localJson>monthno}"

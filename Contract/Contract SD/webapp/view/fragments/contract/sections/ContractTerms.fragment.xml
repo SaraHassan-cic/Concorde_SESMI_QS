@@ -67,6 +67,7 @@
                                         <ColumnListItem>
                                             <cells>
                                                 <ComboBox
+                                                    enabled="{= ${localJson>/editable} === true }"
                                                     selectedKey="{localJson>TaxCode}"
                                                     showSecondaryValues="true"
                                                     change=".onTaxChange"
@@ -167,6 +168,7 @@
                                                 <!-- <Input placeholder="{i18n>TypeHerePlaceholder}"
                             value="{localJson>category}" />-->
                                                 <ComboBox
+                                                    enabled="{= ${localJson>/editable} === true }"
                                                     selectedKey="{localJson>WthCode}"
                                                     showSecondaryValues="true"
                                                     change=".onTaxChange"
@@ -300,11 +302,13 @@
                                                     text="{localJson>variationname}"
                                                 />
                                                 <Input
+                                                    enabled="{= ${localJson>/editable} === true }"
                                                     value="{localJson>amount}"
                                                     type="Number"
                                                     placeholder="{i18n>Amount}"
                                                 />
                                                 <Input
+                                                    enabled="{= ${localJson>/editable} === true }"
                                                     value="{localJson>maxperc}"
                                                     placeholder="{i18n>DPPercent}"
                                                     type="Number"
@@ -312,6 +316,7 @@
                                                 />
 
                                                 <DatePicker
+                                                    enabled="{= ${localJson>/editable} === true }"
                                                     displayFormat="yyyy-MM-dd"
                                                     placeholder="{i18n>Date}"
                                                     valueFormat="yyyy-MM-dd"
@@ -328,6 +333,7 @@
                                                     enabled="{= ${localJson>/editable} === true }"
                                                 />
                                                 <Button
+                                                    enabled="{= ${localJson>/editable} === true }"
                                                     type="Ghost"
                                                     tooltip="{i18n>CreateDPR}"
                                                     icon="sap-icon://customer-financial-fact-sheet"
@@ -418,6 +424,7 @@
                                                 />
                                                 <!--  <Text text="{localJson>duedate}" /> -->
                                                 <DatePicker
+                                                    enabled="{= ${localJson>/editable} === true }"
                                                     displayFormat="yyyy-MM-dd"
                                                     placeholder="{i18n>Date}"
                                                     valueFormat="yyyy-MM-dd"
@@ -576,11 +583,11 @@
                                 <items>
                                     <!-- Rows marked as deleted (flg D) stay in the model but are
                                     hidden. -->
-                                    <ColumnListItem visible="{= ${localJson>flg} !== 'D' }">
+                                    <ColumnListItem visible="{= ${localJson>Flg} !== 'D' }">
                                         <cells>
                                             <ComboBox
                                                 id="categoryMOS"
-                                                selectedKey="{localJson>category}"
+                                                selectedKey="{localJson>Category}"
                                                 valueState="{localJson>categoryValueState}"
                                                 enabled="{= ${localJson>/editable} === true &amp;&amp; ${localJson>status} !== 'A' }"
                                                 change="onChangeMOS"
@@ -604,15 +611,15 @@
                                             <Input
                                                 id="categoryMOSQutation"
                                                 enabled="false"
-                                                value="{localJson>quotation}"
+                                                value="{localJson>Quotation}"
                                             />
                                             <Input
                                                 id="categoryMOSDivision"
                                                 enabled="false"
-                                                value="{localJson>divisionno}"
+                                                value="{localJson>DivisionNo}"
                                             />
                                             <Input
-                                                value="{localJson>perc}"
+                                                value="{localJson>Perc}"
                                                 type="Number"
                                                 class="sdcmInput"
                                                 enabled="{= ${localJson>/editable} === true &amp;&amp; ${localJson>status} !== 'A' }"
@@ -703,7 +710,8 @@
                                     <ColumnListItem>
                                         <cells>
                                             <ComboBox
-                                                selectedKey="{localJson>category}"
+                                                enabled="{= ${localJson>/editable} === true }"
+                                                selectedKey="{localJson>Category}"
                                                 items="{path: '/ValueHelpSet',
                                                         filters: [{
                                                             and: true,
@@ -722,9 +730,10 @@
                                                 </items>
                                             </ComboBox>
                                             <ComboBox
+                                                enabled="{= ${localJson>/editable} === true }"
                                                 change="onChangeCalculationType"
                                                 selectedKey="{localJson>calculationtype}"
-                                                items="{localJson>/calculationTypeSet}"
+                                                items="{localJson>/CalculationTypeSet}"
                                             >
                                                 <items>
                                                     <core:Item
@@ -735,18 +744,18 @@
                                             </ComboBox>
 
                                             <Input
-                                                value="{localJson>perc}"
+                                                value="{localJson>Perc}"
                                                 change="onChangePercentage"
                                                 type="Number"
                                                 placeholder="{i18n>TypeHerePlaceholder}"
-                                                enabled="{= ${localJson>calculationtype} === 'PER' ?  true : false}"
+                                                enabled="{= ${localJson>/editable} === true &amp;&amp; ${localJson>calculationtype} === 'PER' }"
                                             />
                                             <Input
-                                                value="{localJson>amount}"
+                                                value="{localJson>Amount}"
                                                 type="Number"
                                                 placeholder="{i18n>TypeHerePlaceholder}"
                                                 class="sdcmInput"
-                                                enabled="{= ${localJson>calculationtype} === 'AMT' ?  true : false}"
+                                                enabled="{= ${localJson>/editable} === true &amp;&amp; ${localJson>calculationtype} === 'AMT' }"
                                             />
                                             <Button
                                                 type="Reject"
@@ -818,6 +827,7 @@
                                     <ColumnListItem>
                                         <cells>
                                             <ComboBox
+                                                enabled="{= ${localJson>/editable} === true }"
                                                 selectedKey="{localJson>category}"
                                                 items="{path: '/ValueHelpSet',
                                                         filters: [{
@@ -837,6 +847,7 @@
                                                 </items>
                                             </ComboBox>
                                             <Input
+                                                enabled="{= ${localJson>/editable} === true }"
                                                 change="onChangePercentage"
                                                 value="{localJson>perc}"
                                                 type="Number"
@@ -912,6 +923,7 @@
                                     <ColumnListItem>
                                         <cells>
                                             <ComboBox
+                                                enabled="{= ${localJson>/editable} === true }"
                                                 selectedKey="{localJson>category}"
                                                 items="{path: '/ValueHelpSet',
                                                         filters: [{
@@ -931,6 +943,7 @@
                                                 </items>
                                             </ComboBox>
                                             <Input
+                                                enabled="{= ${localJson>/editable} === true }"
                                                 placeholder="{i18n>TypeHerePlaceholder}"
                                                 change="onChangePercentage"
                                                 type="Number"
@@ -1017,7 +1030,8 @@
                             placeholder="{i18n>TypeHerePlaceholder}"
                           />-->
                                             <ComboBox
-                                                selectedKey="{localJson>category}"
+                                                enabled="{= ${localJson>/editable} === true }"
+                                                selectedKey="{localJson>Category}"
                                                 items="{path: '/ValueHelpSet',
                                                         filters: [{
                                                             and: true,
@@ -1037,8 +1051,9 @@
                                             </ComboBox>
 
                                             <ComboBox
+                                                enabled="{= ${localJson>/editable} === true }"
                                                 change="onChangeCalculationType"
-                                                selectedKey="{localJson>calculationtype}"
+                                                selectedKey="{localJson>CalculationType}"
                                                 items="{localJson>/calculationTypeSet}"
                                             >
                                                 <items>
@@ -1050,17 +1065,17 @@
                                             </ComboBox>
 
                                             <Input
-                                                value="{localJson>perc}"
+                                                value="{localJson>Perc}"
                                                 type="Number"
                                                 placeholder="{i18n>TypeHerePlaceholder}"
-                                                enabled="{= ${localJson>calculationtype} === 'PER' ?  true : false}"
+                                                enabled="{= ${localJson>/editable} === true &amp;&amp; ${localJson>calculationtype} === 'PER' }"
                                                 change="onChangePercentage"
                                             />
                                             <Input
-                                                value="{localJson>amount}"
+                                                value="{localJson>Amount}"
                                                 type="Number"
                                                 placeholder="{i18n>TypeHerePlaceholder}"
-                                                enabled="{= ${localJson>calculationtype} === 'AMT' ?  true : false}"
+                                                enabled="{= ${localJson>/editable} === true &amp;&amp; ${localJson>calculationtype} === 'AMT' }"
                                             />
                                             <Button
                                                 type="Reject"

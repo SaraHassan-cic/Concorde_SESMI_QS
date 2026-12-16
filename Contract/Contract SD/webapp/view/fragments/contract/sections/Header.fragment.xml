@@ -3,7 +3,8 @@
     xmlns="sap.m"
     xmlns:form="sap.ui.layout.form"
 >
-    <!-- Responsive form: three columns on large screens and two on medium screens. Fields are disabled for display. -->
+    <!-- Responsive form: three columns on large screens and two on medium screens. Fields are
+    disabled for display. -->
     <form:SimpleForm
         id="contractHeaderForm"
         editable="true"
@@ -37,7 +38,8 @@
             editable="{localJson>/editable}"
         />
 
-        <!-- Sign-off and contract validity dates; model format yyyy-MM-dd, display format dd-MM-yyyy. -->
+        <!-- Sign-off and contract validity dates; model format yyyy-MM-dd, display format
+        dd-MM-yyyy. -->
         <Label text="{i18n>headerSignOffDate}" />
         <DatePicker
             value="{localJson>/signOffDate}"
@@ -47,18 +49,22 @@
         />
         <Label text="{i18n>headerValidFrom}" />
         <DatePicker
+            id="headerValidFrom"
             value="{localJson>/validFrom}"
             valueFormat="yyyy-MM-dd"
             displayFormat="dd-MM-yyyy"
             editable="{localJson>/editable}"
+            change="onValidFromToChange"
         />
 
         <Label text="{i18n>headerValidTo}" />
         <DatePicker
+            id="headerValidTo"
             value="{localJson>/validTo}"
             valueFormat="yyyy-MM-dd"
             displayFormat="dd-MM-yyyy"
             editable="{localJson>/editable}"
+            change="onValidFromToChange"
         />
 
         <!-- Creation and last-change audit information. -->
@@ -79,7 +85,7 @@
         <Label text="{i18n>headerLastChangedBy}" />
         <Input
             value="{localJson>/lastChangedBy}"
-            editable="{localJson>/editable}"
+            editable="false"
         />
 
         <Label text="{i18n>headerLastChangedOn}" />
@@ -87,7 +93,7 @@
             value="{localJson>/lastChangedOn}"
             valueFormat="yyyy-MM-dd"
             displayFormat="dd-MM-yyyy"
-            editable="{localJson>/editable}"
+            editable="false"
         />
 
         <!-- Sales organization, distribution channel, division, and currency. -->

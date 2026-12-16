@@ -39,7 +39,8 @@ sap.ui.define([
                             "ContHeaderToDeductionNav",
                             "ContHeaderToSocialInsuranceNav",
                             "ContHeaderToVatNav",
-                            "ContHeaderToWthNav"
+                            "ContHeaderToWthNav",
+                            "ContHeaderToMosNav"
                         ].join(",")
 
                     },
