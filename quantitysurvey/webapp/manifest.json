@@ -50,7 +50,11 @@
       "libs": {
         "sap.m": {},
         "sap.ui.core": {},
-        "sap.ui.comp": {}
+        "sap.ui.comp": {},
+        "sap.f": {},
+        "sap.ui.layout": {},
+        "sap.ui.table": {},
+        "sap.ui.export": {}
       }
     },
     "contentDensities": {
@@ -75,6 +79,14 @@
       "home": {
         "type": "sap.ui.model.json.JSONModel",
         "uri": "model/mockdata/home.json"
+      },
+      "valueHelp": {
+        "type": "sap.ui.model.json.JSONModel",
+        "uri": "model/mockdata/ValueHelp.json"
+      },
+      "qsData": {
+        "type": "sap.ui.model.json.JSONModel",
+        "uri": "model/mockdata/QsDetails.json"
       }
     },
     "resources": {
@@ -97,10 +109,10 @@
       },
       "routes": [
         {
-          "name": "RouteHome",
+          "name": "RouteWorklist",
           "pattern": "",
           "target": [
-            "TargetHome"
+            "TargetWorklist"
           ]
         },
         {
@@ -112,9 +124,9 @@
         }
       ],
       "targets": {
-        "TargetHome": {
-          "viewName": "Home",
-          "viewId": "Home"
+        "TargetWorklist": {
+          "viewName": "Worklist",
+          "viewId": "Worklist"
         },
         "TargetDetails": {
           "viewName": "Details",
