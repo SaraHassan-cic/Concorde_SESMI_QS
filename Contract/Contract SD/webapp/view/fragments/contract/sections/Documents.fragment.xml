@@ -10,6 +10,8 @@
         <uxap:subSections>
             <!-- Notes: note entry field and list of existing notes. -->
             <uxap:ObjectPageSubSection
+                id="documentNote"
+                title="{i18n>subSectionDocumentNote}"
             >
                 <uxap:blocks>
                     <Panel
@@ -29,7 +31,7 @@
                                     text="{i18n>Add}"
                                     type="Transparent"
                                     press="onAddNote"
-                                     enabled="{localJson>/editable}"
+                                    enabled="{localJson>/editable}"
                                 />
                             </OverflowToolbar>
                         </headerToolbar>
@@ -40,7 +42,7 @@
                                     width="100%"
                                     rows="5"
                                     placeholder="Type your note here..."
-                                     editable="{localJson>/editable}"
+                                    editable="{localJson>/editable}"
                                 />
 
                                 <Label
@@ -65,13 +67,13 @@
                                             <VBox>
                                                 <Text
                                                     text="{
-                    path: 'localJson>createdOn',
-                    type: 'sap.ui.model.type.DateTime',
-                    formatOptions: {
-                        style: 'medium',
-                        pattern: 'dd.MM.yyyy HH:mm'
-                    }
-                }"
+                                                            path: 'localJson>createdOn',
+                                                            type: 'sap.ui.model.type.DateTime',
+                                                            formatOptions: {
+                                                                style: 'medium',
+                                                                pattern: 'dd.MM.yyyy HH:mm'
+                                                            }
+                                                        }"
                                                     class="sapUiTinyMarginTop"
                                                 />
 

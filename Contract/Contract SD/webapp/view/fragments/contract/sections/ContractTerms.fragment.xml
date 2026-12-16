@@ -491,6 +491,151 @@
                 </uxap:blocks>
             </uxap:ObjectPageSubSection>
 
+            <!-- MOS: categories, allocated quotation and division, and percentages. -->
+            <uxap:ObjectPageSubSection
+                id="mosSubSection"
+                title="{i18n>subSectionMOS}"
+            >
+                <uxap:blocks>
+                    <Panel
+                        expandable="true"
+                        expanded="true"
+                        class="sapUiSmallMarginBottom"
+                    >
+                        <headerToolbar>
+                            <OverflowToolbar>
+                                <Title
+                                    text="{i18n>MOSTitle}"
+                                    level="H4"
+                                />
+                                <ToolbarSpacer />
+                                <Button
+                                    text="{i18n>MOSAdd}"
+                                    type="Transparent"
+                                    enabled="{= ${localJson>/editable} === true }"
+                                    press="onAddItem"
+                                >
+                                    <customData>
+                                        <core:CustomData
+                                            key="target"
+                                            value="MOS"
+                                        />
+                                    </customData>
+                                </Button>
+                            </OverflowToolbar>
+                        </headerToolbar>
+                        <VBox class="sdcmSectionContent">
+                            <Label text="{i18n>PaymentNote}" class="sdcmFieldLabel" />
+                            <ComboBox selectedKey="{localJson>/paymenttermscode}" id="paymentTerms"
+                                enabled="{= ${localJson>/editable} === true &amp;&amp; !${localJson>/salesdocument}}"
+                                items="{path: '/ValueHelpSet',
+                                                        filters: [{
+                                                            and: true,
+                                                            filters: [
+                                                                {path: 'ValueHelpType', operator: 'EQ', value1: 'PaymentTerms'}
+                                                            ]
+                                                        }],
+                                                        templateShareable: false}">
+                                <items>
+                                    <core:Item text="{IdText}" key="{IdNumber}" />
+                                </items>
+                            </ComboBox>
+                        </VBox>
+                        <content>
+                            <Table
+                                id="mosTable"
+                                noDataText="{i18n>NoDataText}"
+                                autoPopinMode="true"
+                                items="{localJson>/ContHeaderToMosSet}"
+                            >
+                                <columns>
+                                    <Column>
+                                        <Label text="{i18n>MOSDivision}" />
+                                    </Column>
+                                    <Column>
+                                        <Label text="{i18n>Quotation}" />
+                                    </Column>
+                                    <Column>
+                                        <Label text="{i18n>DivisionLabel}" />
+                                    </Column>
+                                    <Column>
+                                        <Label text="{i18n>Percent}" />
+                                    </Column>
+                                    <Column hAlign="End">
+                                        <Label text="{i18n>AllocateValue}" />
+                                    </Column>
+                                    <Column hAlign="End">
+                                        <Label text="{i18n>ActionHeader}" />
+                                    </Column>
+                                </columns>
+                                <items>
+                                    <!-- Rows marked as deleted (flg D) stay in the model but are
+                                    hidden. -->
+                                    <ColumnListItem visible="{= ${localJson>flg} !== 'D' }">
+                                        <cells>
+                                            <ComboBox
+                                                id="categoryMOS"
+                                                selectedKey="{localJson>category}"
+                                                valueState="{localJson>categoryValueState}"
+                                                enabled="{= ${localJson>/editable} === true &amp;&amp; ${localJson>status} !== 'A' }"
+                                                change="onChangeMOS"
+                                                items="{path: '/ValueHelpSet',
+                                                        filters: [{
+                                                            and: true,
+                                                            filters: [
+                                                                {path: 'ValueHelpType', operator: 'EQ', value1: 'Category'},
+                                                                {path: 'SelectionParameter', operator: 'EQ', value1: 'MOS'}
+                                                            ]
+                                                        }],
+                                                        templateShareable: false}"
+                                            >
+                                                <items>
+                                                    <core:Item
+                                                        text="{IdText}"
+                                                        key="{IdNumber}"
+                                                    />
+                                                </items>
+                                            </ComboBox>
+                                            <Input
+                                                id="categoryMOSQutation"
+                                                enabled="false"
+                                                value="{localJson>quotation}"
+                                            />
+                                            <Input
+                                                id="categoryMOSDivision"
+                                                enabled="false"
+                                                value="{localJson>divisionno}"
+                                            />
+                                            <Input
+                                                value="{localJson>perc}"
+                                                type="Number"
+                                                class="sdcmInput"
+                                                enabled="{= ${localJson>/editable} === true &amp;&amp; ${localJson>status} !== 'A' }"
+                                                change="onChangePercentage"
+                                            />
+                                            <Button
+                                                type="Accept"
+                                                icon="sap-icon://add"
+                                                tooltip="{i18n>AllocateValue}"
+                                                enabled="{= ${localJson>/editable} === true &amp;&amp; ${localJson>category} !== 'CON' &amp;&amp; ${localJson>status} !== 'A' }"
+                                                press="onAllocateMOS"
+                                            />
+                                            <Button
+                                                type="Reject"
+                                                icon="sap-icon://delete"
+                                                tooltip="{i18n>Delete}"
+                                                enabled="{= ${localJson>/editable} === true &amp;&amp; ${localJson>status} !== 'A' }"
+                                                press="onDeleteItem"
+                                            />
+                                        </cells>
+                                    </ColumnListItem>
+                                </items>
+                            </Table>
+                        </content>
+                    </Panel>
+                </uxap:blocks>
+            </uxap:ObjectPageSubSection>
+
             <!-- Deductions: calculation types, percentages, and amounts. -->
             <uxap:ObjectPageSubSection
                 id="autoDeductionsSubSection"

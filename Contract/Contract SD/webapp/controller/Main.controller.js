@@ -28,6 +28,7 @@ sap.ui.define(
             busy: false,
             exporting: false,
             contractCount: 0,
+            quotationCount: 0,
             filters: this._getDefaultFilters(),
             quotationNumber: ""
           }),
@@ -267,6 +268,13 @@ sap.ui.define(
           .getModel("localJson")
           .setProperty("/canConfirmQuotation", false);
         oDialog.open();
+      },
+
+      //update the quotation count: total is the number of all matching records, not only the loaded rows
+      onQuotationsUpdateFinished: function (oEvent) {
+        this.getView()
+          .getModel("localJson")
+          .setProperty("/quotationCount", oEvent.getParameter("total"));
       },
 
       //select the Quotation number when click confirm

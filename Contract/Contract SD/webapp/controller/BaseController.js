@@ -6,7 +6,8 @@ sap.ui.define([
     "sap/ui/core/BusyIndicator",
     "sap/m/MessageBox",
     "sap/m/StandardListItem",
-], function (Controller, Filter, FilterOperator, JSONModel, BusyIndicator, MessageBox, StandardListItem) {
+    "sap/m/MessageToast",
+], function (Controller, Filter, FilterOperator, JSONModel, BusyIndicator, MessageBox, StandardListItem, MessageToast) {
     "use strict";
 
     return Controller.extend("cic.sd.contract.webapp.controller.BaseController", {
@@ -23,7 +24,7 @@ sap.ui.define([
         },
 
 
-        //*********************************************************************** */
+        //*******************************ValueHelp Dialog**************************************** */
 
         //open the value help dialog of the pressed filter field
         onValueHelpPress: function (oEvent) {
@@ -1024,6 +1025,216 @@ sap.ui.define([
 
             aEntitySet.push(newObject);
             dataModel.setProperty(itemsPath, aEntitySet);
+        },
+
+        //**************************Allocate MOS******************************** */
+
+        onAllocateMOS: function (oEvent) {
+            var oController = this;
+            var oSource = oEvent.getSource();
+            var oContext = oSource.getBindingContext("localJson");
+
+            if (oContext) {
+                oController._sSelectedMOSPath = oContext.getPath();
+            }
+
+            if (!oController._oAllocateDialog) {
+                oController._oAllocateDialog = sap.ui.xmlfragment(oController.getView().getId(), "cic.sd.contract.webapp.view.fragments.contract.dialogs.AllocateMOS", oController);
+                oController.getView().addDependent(oController._oAllocateDialog);
+            }
+
+
+            oController.byId("filterMOSQuotation").setValue("");
+            oController.byId("filterMOSDivision").setValue("");
+            oController.byId("filterMOSWBS").setValue("");
+            oController.byId("filterMOSIndicator").setSelectedKey("");
+
+            var oTable = oController.byId("tblAllocateMOS");
+            if (oTable) {
+                oTable.clearSelection();
+                oTable.getBinding("rows").filter([]);
+            }
+
+            oController._oAllocateDialog.open();
+        },
+
+
+        onCancelAllocateMOS: function () {
+            this._oAllocateDialog.close();
+        },
+
+
+        onMOSSearch: function () {
+            var oController = this;
+            var aFilters = [];
+            var sQID = oController.byId("filterMOSQuotation").getValue();
+            var sDivision = oController.byId("filterMOSDivision").getValue();
+            var sIndicator = oController.byId("filterMOSIndicator").getSelectedKey();
+            var sWBS = oController.byId("filterMOSWBS").getValue();
+
+            if (sQID) {
+                aFilters.push(new Filter("quotation", FilterOperator.EQ, sQID));
+
+            }
+            if (sDivision) {
+                aFilters.push(new Filter("divisionno", FilterOperator.EQ, sDivision));
+
+            }
+            if (sIndicator) {
+                aFilters.push(new Filter("contractualindicator", FilterOperator.EQ, sIndicator));
+
+            }
+            if (sWBS) {
+                aFilters.push(new Filter("wbs", FilterOperator.EQ, sWBS));
+
+            }
+
+            oController.byId("tblAllocateMOS").getBinding("rows").filter(aFilters);
+        },
+
+        onClearMOSFilters: function () {
+            this.byId("filterMOSQuotation").setValue("");
+            this.byId("filterMOSDivision").setValue("");
+            this.byId("filterMOSWBS").setValue("");
+            this.byId("filterMOSIndicator").setSelectedKey("");
+            this.onMOSSearch();
+        },
+
+        onConfirmAllocateMOS: function () {
+            var oTable = this.byId("tblAllocateMOS");
+
+            var iSelectedIndex = oTable.getSelectedIndex();
+
+            if (iSelectedIndex === -1) {
+                MessageToast.show("Please select a row from the table first.");
+                return;
+            }
+
+            var oSelectedContext = oTable.getContextByIndex(iSelectedIndex);
+
+            var oSelectedData = oSelectedContext.getObject();
+            var oModel = this.getView().getModel("localJson");
+
+            if (this._sSelectedMOSPath && oSelectedData) {
+                oModel.setProperty(this._sSelectedMOSPath + "/quotation", oSelectedData.quotation);
+                oModel.setProperty(this._sSelectedMOSPath + "/divisionno", oSelectedData.divisionno);
+            }
+
+            this._oAllocateDialog.close();
+        },
+
+        //**********Create & Updata************* */
+
+        _buildContractPayload: function () {
+            var oData = this.getView().getModel("localJson").getData();
+            return {
+                // Header
+                ContractNo: oData.ContractNo || "",
+                Customer: oData.Customer || "",
+                DocType: oData.DocType || "",
+                Description: oData.Description || "",
+                Project: oData.project || "",
+                SalesOrganization: oData.salesOrganization || "",
+                DistributionChannel: oData.distributionChannel || "",
+                Division: oData.division || "",
+                Currency: oData.currency || "",
+
+                // Related tables
+                ContHeaderToDWPRDIVNav: oData.ContHeaderToDWPRDIVSet || [],
+
+                ContHeaderToDWPNav: oData.ContHeaderToDWPSet || [],
+
+                ContHeaderToVariationNav: oData.ContHeaderToVariationSet || [],
+
+                ContHeaderToDeductionNav: oData.ContHeaderToDeductionSet || [],
+
+                ContHeaderToSocialInsuranceNav: oData.ContHeaderToSocialInsuranceSet || [],
+
+                ContHeaderToRetentionNav: oData.ContHeaderToRetentionSet || [],
+
+                ContHeaderToToleranceNav: oData.ContHeaderToToleranceSet || [],
+
+                ContHeaderToMosNav: oData.ContHeaderToMosSet || [],
+            };
+        },
+
+        onSubmit: function () {
+            var oController = this;
+            var oView = this.getView();
+            var oLocalModel = oView.getModel("localJson");
+            var oModel = this.getOwnerComponent().getModel();
+
+            var bCreate = oLocalModel.getProperty("/mode") === "create";
+
+            // Prevent another submission while saving
+            if (oLocalModel.getProperty("/saving")) {
+                return;
+            }
+            var oPayload = this._buildContractPayload();
+            oLocalModel.setProperty("/saving", true);
+            oView.setBusy(true);
+
+            oModel.create("/ContHeaderSet", oPayload, {
+                success: function (oData) {
+                    oLocalModel.setProperty("/saving", false);
+                    oView.setBusy(false);
+
+                    if (bCreate) {
+                        oController._onCreateSuccess(oData.ContractNo);
+                    } else {
+                        oController._onUpdateSuccess();
+                    }
+                },
+
+                error: function (oError) {
+                    oLocalModel.setProperty("/saving", false);
+                    oView.setBusy(false);
+
+                    console.error("Create failed:", oError);
+
+                    var sMessage = "Failed to create contract.";
+
+                    try {
+                        var oResponse = JSON.parse(oError.responseText);
+                        sMessage = oResponse.error.message.value || sMessage;
+                    } catch (oParseError) {
+                        // Keep the default message
+                    }
+
+                    MessageBox.error(sMessage);
+                },
+            });
+        },
+
+        //after create: open the details screen of the new contract
+        _onCreateSuccess: function (sContractNo) {
+            var oController = this;
+
+            // without the new number there is no details page to open
+            if (!sContractNo) {
+                MessageBox.warning(this.getResourceBundle().getText("contractCreatedNoNumber"));
+                return;
+            }
+
+            MessageBox.success(this.getResourceBundle().getText("contractCreated", [sContractNo]), {
+                onClose: function () {
+                    // true: replace the create page in the history, so Back does not return to the saved form
+                    oController.getOwnerComponent().getRouter().navTo("RouteDetails", {
+                        contractNumber: sContractNo
+                    }, true);
+                }
+            });
+        },
+
+        //after update: read the saved contract again, this also goes back to display mode
+        _onUpdateSuccess: function () {
+            var oController = this;
+
+            MessageBox.success(this.getResourceBundle().getText("contractUpdated"), {
+                onClose: function () {
+                    oController._bindJSONModel();
+                }
+            });
         },
 
     });

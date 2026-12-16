@@ -141,7 +141,7 @@
                             <fb:control>
                                 <DatePicker
                                     id="quotationFilterCreatedOnInput"
-                                    value="{view>/quotationFilters/createdOn}"
+                                    value="{view>/quotationFilters/CreatedAt}"
                                     valueFormat="yyyy-MM-dd"
                                     displayFormat="dd-MM-yyyy"
                                     placeholder="e.g. 31-12-2026"
@@ -158,7 +158,7 @@
                 <Label text="{i18n>quotationRecordCount}" />
 
                 <ObjectNumber
-                    number="1"
+                    number="{localJson>/quotationCount}"
                     emphasized="true"
                 />
             </Toolbar>

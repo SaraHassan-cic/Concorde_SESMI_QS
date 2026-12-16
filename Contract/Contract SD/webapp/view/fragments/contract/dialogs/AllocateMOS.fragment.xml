@@ -1,0 +1,197 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core"
+	xmlns:fb="sap.ui.comp.filterbar"
+	xmlns:ui="sap.ui.table"
+	xmlns:rowmodes="sap.ui.table.rowmodes"
+>
+	<Dialog
+		id="allocateMOSDialog"
+		title="{i18n>AllocateMOSTitle}"
+		contentWidth="70rem"
+		draggable="true"
+		resizable="true"
+	>
+		<content>
+			<!-- Filters: Go applies the filters to the table, Clear resets them. -->
+			<Panel>
+				<fb:FilterBar
+					id="allocateMOSFilterBar"
+					useToolbar="true"
+					showFilterConfiguration="false"
+					showClearOnFB="true"
+					clear="onClearMOSFilters"
+					search="onMOSSearch"
+				>
+					<fb:filterGroupItems>
+						<fb:FilterGroupItem
+							name="quotation"
+							label="{i18n>QuotationID}"
+							groupName="allocateMOS"
+							visibleInFilterBar="true"
+						>
+							<fb:control>
+								<Input
+									id="filterMOSQuotation"
+									placeholder="{i18n>Enter}"
+									showValueHelp="true"
+									valueHelpRequest="onValueHelpPress"
+								/>
+							</fb:control>
+						</fb:FilterGroupItem>
+
+						<fb:FilterGroupItem
+							name="division"
+							label="{i18n>Division}"
+							groupName="allocateMOS"
+							visibleInFilterBar="true"
+						>
+							<fb:control>
+								<Input
+									id="filterMOSDivision"
+									placeholder="{i18n>Enter}"
+									showValueHelp="true"
+									valueHelpRequest="onValueHelpPress"
+								/>
+							</fb:control>
+						</fb:FilterGroupItem>
+
+						<fb:FilterGroupItem
+							name="wbs"
+							label="{i18n>WBS}"
+							groupName="allocateMOS"
+							visibleInFilterBar="true"
+						>
+							<fb:control>
+								<Input
+									id="filterMOSWBS"
+									placeholder="{i18n>Enter}"
+									showValueHelp="true"
+									valueHelpRequest="onValueHelpPress"
+								/>
+							</fb:control>
+						</fb:FilterGroupItem>
+
+						<fb:FilterGroupItem
+							name="contractualIndicator"
+							label="{i18n>ContractualIndicator}"
+							groupName="allocateMOS"
+							visibleInFilterBar="true"
+						>
+							<fb:control>
+								<ComboBox id="filterMOSIndicator">
+									<core:Item
+										text="Original"
+										key="O"
+									/>
+									<core:Item
+										text="Addendum"
+										key="A"
+									/>
+									<core:Item
+										text="Variation"
+										key="V"
+									/>
+								</ComboBox>
+							</fb:control>
+						</fb:FilterGroupItem>
+					</fb:filterGroupItems>
+				</fb:FilterBar>
+			</Panel>
+
+			<!-- Results: the table shows eight rows and scrolls by itself. -->
+			<Panel>
+				<ui:Table
+					id="tblAllocateMOS"
+					rows="{localJson>/MOSAllocationSet}"
+					selectionMode="Single"
+					selectionBehavior="Row"
+					noData="{i18n>NoDataText}"
+				>
+					<ui:rowMode>
+						<rowmodes:Fixed rowCount="8" />
+					</ui:rowMode>
+					<ui:columns>
+						<ui:Column name="Quotation">
+							<Label text="{i18n>Quotation}" />
+							<ui:template>
+								<Text
+									text="{localJson>quotation}"
+									wrapping="false"
+								/>
+							</ui:template>
+						</ui:Column>
+
+						<ui:Column name="Division">
+							<Label text="{i18n>Division}" />
+							<ui:template>
+								<Text
+									text="{localJson>divisionno}"
+									wrapping="false"
+								/>
+							</ui:template>
+						</ui:Column>
+
+						<ui:Column name="divisionDesc">
+							<Label text="{i18n>DivisionDescription}" />
+							<ui:template>
+								<Text
+									text="{localJson>divisiondesc}"
+									wrapping="false"
+								/>
+							</ui:template>
+						</ui:Column>
+
+						<ui:Column name="contractualindicatortext">
+							<Label text="{i18n>contractualindicatortext}" />
+							<ui:template>
+								<Text
+									text="{localJson>contractualindicatortext}"
+									wrapping="false"
+								/>
+							</ui:template>
+						</ui:Column>
+
+						<ui:Column name="wbs">
+							<Label text="{i18n>WBS}" />
+							<ui:template>
+								<Text
+									text="{localJson>wbs}"
+									wrapping="false"
+								/>
+							</ui:template>
+						</ui:Column>
+
+						<ui:Column
+							name="totalValue"
+							hAlign="End"
+						>
+							<Label text="{i18n>TotalValue}" />
+							<ui:template>
+								<Text
+									text="{localJson>amount}"
+									wrapping="false"
+								/>
+							</ui:template>
+						</ui:Column>
+					</ui:columns>
+				</ui:Table>
+			</Panel>
+		</content>
+
+		<beginButton>
+			<Button
+				text="{i18n>Confirm}"
+				type="Emphasized"
+				press="onConfirmAllocateMOS"
+			/>
+		</beginButton>
+
+		<endButton>
+			<Button
+				text="{i18n>Cancel}"
+				press="onCancelAllocateMOS"
+			/>
+		</endButton>
+	</Dialog>
+</core:FragmentDefinition>
