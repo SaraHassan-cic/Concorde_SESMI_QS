@@ -1,0 +1,149 @@
+{
+  "_version": "1.89.0",
+  "sap.app": {
+    "id": "cic.sd.contract.webapp",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "dataSources": {
+      "mainService": {
+        "uri": "/sap/opu/odata/CICPS/SESMI_SRV/",
+        "type": "OData",
+        "settings": { "odataVersion": "2.0" }
+      }
+    },
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.33.0",
+      "toolsId": "a6fb1894-1935-4f83-b398-38f80bcea9ca"
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": false,
+    "dependencies": {
+      "minUI5Version": "1.152.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.f": {},
+        "sap.ui.comp": {},
+        "sap.uxap": {},
+        "sap.ui.layout": {},
+        "sap.ui.export": {},
+        "sap.ui.table": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "": {
+        "dataSource": "mainService",
+        "preload": true
+      },
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "cic.sd.contract.webapp.i18n.i18n"
+        }
+      },
+      "contracts": {
+        "type": "sap.ui.model.json.JSONModel",
+        "uri": "model/contracts.json"
+      },
+      "boqs": {
+        "type": "sap.ui.model.json.JSONModel",
+        "uri": "model/boqs.json"
+      },
+      "quotations": {
+        "type": "sap.ui.model.json.JSONModel",
+        "uri": "model/quotations.json"
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "cic.sd.contract.webapp.view",
+        "async": true,
+        "viewPath": "cic.sd.contract.webapp.view"
+      },
+      "routes": [
+        {
+          "name": "RouteMain",
+          "pattern": ":?query:",
+          "target": [
+            "TargetMain"
+          ]
+        },
+        {
+          "name": "RouteDetails",
+          "pattern": "details/{contractNumber}",
+          "target": [
+            "TargetDetails"
+          ]
+        },
+        {
+          "name": "RouteCreate",
+          "pattern": "create/{quotationId}",
+          "target": [
+            "TargetCreate"
+          ]
+        }
+      ],
+      "targets": {
+        "TargetMain": {
+          "id": "Main",
+          "name": "Main"
+        },
+        "TargetDetails": {
+          "id": "Details",
+          "name": "Details"
+        },
+        "TargetCreate": {
+          "id": "Create",
+          "name": "Create"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "cic.sd.contract.webapp.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  }
+}

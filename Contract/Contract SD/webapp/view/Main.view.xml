@@ -1,0 +1,413 @@
+<mvc:View
+    controllerName="cic.sd.contract.webapp.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:fb="sap.ui.comp.filterbar"
+    xmlns:core="sap.ui.core"
+>
+    <f:DynamicPage
+        id="mainPage"
+        toggleHeaderOnTitleClick="false"
+        showFooter="true"
+    >
+        <f:title>
+            <f:DynamicPageTitle id="mainTitle">
+                <f:heading>
+                    <Title
+                        id="pageTitle"
+                        text="{i18n>worklistTitle}"
+                    />
+                </f:heading>
+            </f:DynamicPageTitle>
+        </f:title>
+
+        <!-- Filter Bar -->
+        <f:content>
+            <VBox id="worklistContent">
+                <Panel
+                    id="filtersPanel"
+                    class="sapUiSmallMarginBottom contractSection"
+                >
+                    <fb:FilterBar
+                        id="contractFilterBar"
+                        useToolbar="true"
+                        showFilterConfiguration="true"
+                        showClearOnFB="true"
+                        clear=".onClearFilters"
+                        search=".onSearch"
+                    >
+                        <fb:filterGroupItems>
+                            <fb:FilterGroupItem
+                                id="customerFilter"
+                                name="customerId"
+                                label="{i18n>filterCustomer}"
+                                groupName="contracts"
+                                visibleInFilterBar="true"
+                            >
+                                <fb:control>
+                                    <Input
+                                        id="customerInput"
+                                        value="{localJson>/filters/customerId}"
+                                        showValueHelp="true"
+                                        valueHelpRequest=".onValueHelpPress"
+                                    />
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem
+                                id="contractNumberFilter"
+                                name="contractNumber"
+                                label="{i18n>filterContractNumber}"
+                                groupName="contracts"
+                                visibleInFilterBar="true"
+                            >
+                                <fb:control>
+                                    <Input
+                                        id="contractNumberInput"
+                                        value="{localJson>/filters/contractNumber}"
+                                        showValueHelp="true"
+                                        valueHelpRequest=".onValueHelpPress"
+                                    />
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem
+                                id="contractTypeFilter"
+                                name="contractType"
+                                label="{i18n>filterContractType}"
+                                groupName="contracts"
+                                visibleInFilterBar="true"
+                            >
+                                <fb:control>
+                                    <Input
+                                        id="contractTypeInput"
+                                        value="{localJson>/filters/contractType}"
+                                        showValueHelp="true"
+                                        valueHelpRequest=".onValueHelpPress"
+                                    />
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem
+                                id="descriptionFilter"
+                                name="description"
+                                label="{i18n>filterContractDescription}"
+                                groupName="contracts"
+                                groupTitle="{i18n>filterGroupContracts}"
+                                visibleInFilterBar="true"
+                            >
+                                <fb:control>
+                                    <Input
+                                        id="descriptionInput"
+                                        value="{localJson>/filters/description}"
+                                    />
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem
+                                id="salesOrganizationFilter"
+                                name="salesOrganization"
+                                label="{i18n>filterSalesOrganization}"
+                                groupName="contracts"
+                                visibleInFilterBar="true"
+                            >
+                                <fb:control>
+                                    <Input
+                                        id="salesOrganizationInput"
+                                        value="{localJson>/filters/salesOrganization}"
+                                        showValueHelp="true"
+                                        valueHelpRequest=".onValueHelpPress"
+                                    />
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem
+                                id="distributionChannelFilter"
+                                name="distributionChannel"
+                                label="{i18n>filterDistributionChannel}"
+                                groupName="contracts"
+                                groupTitle="{i18n>filterGroupContracts}"
+                                visibleInFilterBar="true"
+                            >
+                                <fb:control>
+                                    <Input
+                                        id="distributionChannelInput"
+                                        value="{localJson>/filters/distributionChannel}"
+                                        showValueHelp="true"
+                                        valueHelpRequest=".onValueHelpPress"
+                                    />
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem
+                                id="divisionFilter"
+                                name="division"
+                                label="{i18n>filterDivision}"
+                                groupName="contracts"
+                                groupTitle="{i18n>filterGroupContracts}"
+                                visibleInFilterBar="true"
+                            >
+                                <fb:control>
+                                    <Input
+                                        id="divisionInput"
+                                        value="{localJson>/filters/division}"
+                                        showValueHelp="true"
+                                        valueHelpRequest=".onValueHelpPress"
+                                    />
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem
+                                id="createdFromFilter"
+                                name="createdFrom"
+                                label="{i18n>filterCreatedFrom}"
+                                groupName="contracts"
+                                groupTitle="{i18n>filterGroupContracts}"
+                                visibleInFilterBar="true"
+                            >
+                                <fb:control>
+                                    <DatePicker
+                                        id="createdFromInput"
+                                        dateValue="{localJson>/filters/createdFrom}"
+                                        displayFormat="dd-MM-yyyy"
+                                        change=".onCreatedFromToChange"
+                                    />
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem
+                                id="createdToFilter"
+                                name="createdTo"
+                                label="{i18n>filterCreatedTo}"
+                                groupName="contracts"
+                                groupTitle="{i18n>filterGroupContracts}"
+                                visibleInFilterBar="true"
+                            >
+                                <fb:control>
+                                    <DatePicker
+                                        id="createdToInput"
+                                        dateValue="{localJson>/filters/createdTo}"
+                                        displayFormat="dd-MM-yyyy"
+                                        change=".onCreatedFromToChange"
+                                    />
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem
+                                id="createdByFilter"
+                                name="createdBy"
+                                label="{i18n>filterCreatedBy}"
+                                groupName="contracts"
+                                groupTitle="{i18n>filterGroupContracts}"
+                                visibleInFilterBar="true"
+                            >
+                                <fb:control>
+                                    <Input
+                                        id="createdByInput"
+                                        value="{localJson>/filters/createdBy}"
+                                    />
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem
+                                id="statusFilter"
+                                name="status"
+                                label="{i18n>filterStatus}"
+                                groupName="contracts"
+                                groupTitle="{i18n>filterGroupContracts}"
+                                visibleInFilterBar="true"
+                            >
+                                <fb:control>
+                                    <Select
+                                        id="statusSelect"
+                                        width="100%"
+                                        selectedKey="{localJson>/filters/status}"
+                                        forceSelection="false"
+                                    >
+                                        <core:Item
+                                            id="statusAllItem"
+                                            key=""
+                                            text="{i18n>filterStatusAll}"
+                                        />
+                                        <core:Item
+                                            id="statusCreatedItem"
+                                            key="CREATED"
+                                            text="{i18n>statusCreated}"
+                                        />
+                                        <core:Item
+                                            id="statusReleasedItem"
+                                            key="RELEASED"
+                                            text="{i18n>statusReleased}"
+                                        />
+                                    </Select>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+                        </fb:filterGroupItems>
+                    </fb:FilterBar>
+                </Panel>
+
+                <!-- Table -->
+                <Panel id="contractsPanel">
+                    <!-- note : responsive Table with pop-in  and overflowToolbar -->
+                    <Table
+                        id="contractTable"
+                        noDataText="{i18n>contractsData}"
+                        autoPopinMode="true"
+                        items="{/ContHeaderSet}"
+                        alternateRowColors="true"
+                        updateFinished=".onContractsUpdateFinished"
+                    >
+                        <headerToolbar>
+                            <OverflowToolbar id="contractsToolbar">
+                                <Text
+                                    id="contractsTableTitle"
+                                    text="{i18n>contractsTableTitle} ({localJson>/contractCount})"
+                                    wrapping="true"
+                                />
+                                <ToolbarSpacer id="contractsToolbarSpacer" />
+                                <Button
+                                    id="exportContractButton"
+                                    icon="sap-icon://excel-attachment"
+                                    type="Transparent"
+                                    tooltip="{i18n>exportContractsTooltip}"
+                                    press=".onExportContracts"
+                                    enabled="{= !${localJson>/exporting} }"
+                                />
+                            </OverflowToolbar>
+                        </headerToolbar>
+
+                        <columns>
+                            <Column
+                                id="contractNumberColumn"
+                                importance="High"
+                            >
+                                <Text
+                                    id="contractNumberColumnText"
+                                    text="{i18n>columnContractNumber}"
+                                />
+                            </Column>
+
+                            <Column id="salesDocumentColumn">
+                                <Text
+                                    id="salesDocumentColumnText"
+                                    text="{i18n>columnSalesDocument}"
+                                />
+                            </Column>
+
+                            <Column
+                                id="descriptionColumn"
+                                importance="High"
+                            >
+                                <Text
+                                    id="descriptionColumnText"
+                                    text="{i18n>columnDescription}"
+                                />
+                            </Column>
+
+                            <Column id="contractTypeColumn">
+                                <Text
+                                    id="contractTypeColumnText"
+                                    text="{i18n>columnContractType}"
+                                />
+                            </Column>
+
+                            <Column id="customerColumn">
+                                <Text
+                                    id="customerColumnText"
+                                    text="{i18n>columnCustomer}"
+                                />
+                            </Column>
+
+                            <Column
+                                id="createdByColumn"
+                                importance="Low"
+                            >
+                                <Text
+                                    id="createdByColumnText"
+                                    text="{i18n>columnCreatedBy}"
+                                />
+                            </Column>
+
+                            <Column id="createdOnColumn">
+                                <Text
+                                    id="createdOnColumnText"
+                                    text="{i18n>columnCreatedOn}"
+                                />
+                            </Column>
+
+                            <Column
+                                id="statusColumn"
+                                importance="High"
+                            >
+                                <Text
+                                    id="statusColumnText"
+                                    text="{i18n>columnStatus}"
+                                />
+                            </Column>
+                        </columns>
+                        <items>
+                            <ColumnListItem
+                                id="contractRow"
+                                type="Navigation"
+                                press=".onContractPress"
+                            >
+                                <cells>
+                                    <Text
+                                        id="contractNumberCell"
+                                        text="{ContractNo}"
+                                    />
+                                    <Text
+                                        id="salesDocumentCell"
+                                        text="{SalesDocument}"
+                                    />
+                                    <Text
+                                        id="descriptionCell"
+                                        text="{Description}"
+                                    />
+                                    <Text
+                                        id="contractTypeCell"
+                                        text="{DocType}"
+                                    />
+                                    <Text
+                                        id="customerCell"
+                                        text="{Customer}"
+                                    />
+                                    <Text
+                                        id="createdByCell"
+                                        text="{contracts>createdBy}"
+                                    />
+                                    <Text
+                                        id="createdOnCell"
+                                        text="{
+                                                    path: 'CreatedOn',
+                                                    type: 'sap.ui.model.type.Date',
+                                                    formatOptions: {
+                                                        pattern: 'dd-MM-yyyy'
+                                                    }
+                                                }"
+                                        wrapping="false"
+                                    />
+                                    <Text
+                                        id="statusCell"
+                                        text="{Status}"
+                                    />
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+                </Panel>
+            </VBox>
+        </f:content>
+        <f:footer>
+            <OverflowToolbar>
+                <ToolbarSpacer />
+                <Button
+                    text="Create Contract"
+                    type="Emphasized"
+                    press=".onOpenCreateContract"
+                />
+            </OverflowToolbar>
+        </f:footer>
+    </f:DynamicPage>
+</mvc:View>

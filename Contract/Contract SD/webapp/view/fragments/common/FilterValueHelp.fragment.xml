@@ -1,0 +1,17 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+>
+    <!-- The items are bound in onValueHelpPress after the data is loaded. -->
+    <SelectDialog
+        id="filterValueHelpDialog"
+        title="{i18n>filterValueHelpTitle}"
+        noDataText="{i18n>filterValueHelpNoData}"
+        multiSelect="false"
+        rememberSelections="false"
+        search=".handleValueHelpSearch"
+        liveChange=".handleValueHelpSearch"
+        confirm=".handleValueHelpClose"
+        cancel=".handleValueHelpClose"
+    />
+</core:FragmentDefinition>

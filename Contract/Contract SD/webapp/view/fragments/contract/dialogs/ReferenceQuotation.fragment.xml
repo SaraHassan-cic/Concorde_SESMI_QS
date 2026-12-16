@@ -1,0 +1,281 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:fb="sap.ui.comp.filterbar"
+>
+    <Dialog
+        id="referenceQuotationDialog"
+        title="{i18n>referenceQuotationTitle}"
+        contentWidth="70rem"
+        contentHeight="34rem"
+        draggable="true"
+        resizable="true"
+        verticalScrolling="false"
+        class="sapUiContentPadding"
+    >
+        <!-- Filters and record count stay fixed; only the table scrolls. -->
+        <VBox
+            height="100%"
+            class="quotationDialogContent"
+        >
+            <Panel
+                id="quotationSearchFiltersPanel"
+                class="sapUiSmallMarginBottom"
+            >
+                <layoutData>
+                    <FlexItemData shrinkFactor="0" />
+                </layoutData>
+                <fb:FilterBar
+                    id="referenceQuotationFilterBar"
+                    useToolbar="true"
+                    showFilterConfiguration="false"
+                    showClearOnFB="true"
+                    clear=".onClearQuotationFilters"
+                    search=".onSearchQuotations"
+                >
+                    <fb:filterGroupItems>
+                        <fb:FilterGroupItem
+                            name="quotationId"
+                            label="{i18n>quotationFilterId}"
+                            groupName="quotation"
+                            visibleInFilterBar="true"
+                        >
+                            <fb:control>
+                                <Input
+                                    id="quotationFilterIdInput"
+                                    value="{view>/quotationFilters/quotationId}"
+                                    placeholder="{i18n>quotationFilterPlaceholder}"
+                                />
+                            </fb:control>
+                        </fb:FilterGroupItem>
+
+                        <fb:FilterGroupItem
+                            name="customerId"
+                            label="{i18n>quotationFilterCustomerId}"
+                            groupName="quotation"
+                            visibleInFilterBar="true"
+                        >
+                            <fb:control>
+                                <Input
+                                    id="quotationFilterCustomerInput"
+                                    value="{view>/quotationFilters/customerId}"
+                                    placeholder="{i18n>quotationFilterPlaceholder}"
+                                    showValueHelp="true"
+                                    valueHelpRequest=".onQuotationFilterValueHelp"
+                                />
+                            </fb:control>
+                        </fb:FilterGroupItem>
+
+                        <fb:FilterGroupItem
+                            name="customerReference"
+                            label="{i18n>quotationFilterCustomerReference}"
+                            groupName="quotation"
+                            visibleInFilterBar="true"
+                        >
+                            <fb:control>
+                                <Input
+                                    id="quotationFilterCustomerReferenceInput"
+                                    value="{view>/quotationFilters/customerReference}"
+                                    placeholder="{i18n>quotationFilterPlaceholder}"
+                                />
+                            </fb:control>
+                        </fb:FilterGroupItem>
+
+                        <fb:FilterGroupItem
+                            name="salesOrganization"
+                            label="{i18n>quotationFilterSalesOrganization}"
+                            groupName="quotation"
+                            visibleInFilterBar="true"
+                        >
+                            <fb:control>
+                                <Input
+                                    id="quotationFilterSalesOrganizationInput"
+                                    value="{view>/quotationFilters/salesOrganization}"
+                                    placeholder="{i18n>quotationFilterPlaceholder}"
+                                    showValueHelp="true"
+                                    valueHelpRequest=".onQuotationFilterValueHelp"
+                                />
+                            </fb:control>
+                        </fb:FilterGroupItem>
+
+                        <fb:FilterGroupItem
+                            name="distributionChannel"
+                            label="{i18n>quotationFilterDistributionChannel}"
+                            groupName="quotation"
+                            visibleInFilterBar="true"
+                        >
+                            <fb:control>
+                                <Input
+                                    id="quotationFilterDistributionChannelInput"
+                                    value="{view>/quotationFilters/distributionChannel}"
+                                    placeholder="{i18n>quotationFilterPlaceholder}"
+                                    showValueHelp="true"
+                                    valueHelpRequest=".onQuotationFilterValueHelp"
+                                />
+                            </fb:control>
+                        </fb:FilterGroupItem>
+
+                        <fb:FilterGroupItem
+                            name="division"
+                            label="{i18n>quotationFilterDivision}"
+                            groupName="quotation"
+                            visibleInFilterBar="true"
+                        >
+                            <fb:control>
+                                <Input
+                                    id="quotationFilterDivisionInput"
+                                    value="{view>/quotationFilters/division}"
+                                    placeholder="{i18n>quotationFilterPlaceholder}"
+                                    showValueHelp="true"
+                                    valueHelpRequest=".onQuotationFilterValueHelp"
+                                />
+                            </fb:control>
+                        </fb:FilterGroupItem>
+
+                        <fb:FilterGroupItem
+                            name="createdOn"
+                            label="{i18n>quotationFilterCreatedOn}"
+                            groupName="quotation"
+                            visibleInFilterBar="true"
+                        >
+                            <fb:control>
+                                <DatePicker
+                                    id="quotationFilterCreatedOnInput"
+                                    value="{view>/quotationFilters/createdOn}"
+                                    valueFormat="yyyy-MM-dd"
+                                    displayFormat="dd-MM-yyyy"
+                                    placeholder="e.g. 31-12-2026"
+                                />
+                            </fb:control>
+                        </fb:FilterGroupItem>
+                    </fb:filterGroupItems>
+                </fb:FilterBar>
+            </Panel>
+            <Toolbar design="Transparent">
+                <layoutData>
+                    <FlexItemData shrinkFactor="0" />
+                </layoutData>
+                <Label text="{i18n>quotationRecordCount}" />
+
+                <ObjectNumber
+                    number="1"
+                    emphasized="true"
+                />
+            </Toolbar>
+
+            <ScrollContainer
+                id="quotationTableScroll"
+                height="100%"
+                vertical="true"
+                horizontal="false"
+            >
+                <layoutData>
+                    <FlexItemData
+                        growFactor="1"
+                        baseSize="0"
+                        minHeight="12rem"
+                    />
+                </layoutData>
+                <Table
+                    id="referenceQuotationTable"
+                    sticky="ColumnHeaders"
+                    width="100%"
+                    mode="SingleSelectLeft"
+                    includeItemInSelection="true"
+                    autoPopinMode="true"
+                    growing="true" growingThreshold="100"
+                    noDataText="{i18n>quotationNoData}"
+                    items="{/ContQuotationSet}"
+                    updateFinished=".onQuotationsUpdateFinished"
+                >
+                    <columns>
+                        <Column>
+                            <Text text="{i18n>quotationFilterId}" />
+                        </Column>
+
+                        <Column>
+                            <Text text="{i18n>quotationFilterCustomerId}" />
+                        </Column>
+
+                        <Column>
+                            <Text
+                                text="{i18n>quotationFilterCustomerReference}"
+                            />
+                        </Column>
+
+                        <Column>
+                            <Text
+                                text="{i18n>quotationFilterSalesOrganization}"
+                            />
+                        </Column>
+
+                        <Column>
+                            <Text
+                                text="{i18n>quotationFilterDistributionChannel}"
+                            />
+                        </Column>
+
+                        <Column>
+                            <Text text="{i18n>quotationFilterDivision}" />
+                        </Column>
+
+                        <Column>
+                            <Text text="{i18n>quotationFilterCreatedOn}" />
+                        </Column>
+                    </columns>
+                    <items>
+                        <ColumnListItem>
+                            <cells>
+                                <Text text="{SalesQuotation}" />
+
+                                <Text text="{Kunnr}" />
+
+                                <Text
+                                    text="{CustomerRef}"
+                                />
+
+                                <Text
+                                    text="{SalesOrganization}"
+                                />
+
+                                <Text
+                                    text="{DistributionChannel}"
+                                />
+
+                                <Text text="{OrganizationDivision}" />
+
+                                <Text
+                                    text="{
+                                        path: 'CreatedAt',
+                                        type: 'sap.ui.model.type.Date',
+                                        formatOptions: {
+                                            source: {
+                                                pattern: 'yyyy-MM-dd'
+                                            },
+                                            pattern: 'dd-MM-yyyy'
+                                        }
+                                    }"
+                                />
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+            </ScrollContainer>
+        </VBox>
+        <beginButton>
+            <Button
+                id="confirmReferenceQuotationButton"
+                text="{i18n>quotationConfirm}"
+                type="Emphasized"
+                press=".onConfirmReferenceQuotation"
+            />
+        </beginButton>
+
+        <endButton>
+            <Button
+                text="{i18n>quotationCancel}"
+                press=".onCancelReferenceQuotation"
+            />
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

@@ -1,0 +1,122 @@
+<core:FragmentDefinition
+    class="sapUiSizeCompact"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:l="sap.ui.layout"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:commons="sap.ui.commons"
+    xmlns:table="sap.ui.table"
+>
+    <Dialog
+        class="sapUiSizeCompact"
+        title="Add Down Payment"
+    >
+        <content>
+            <VBox class="sapUiSmallMargin">
+                <f:SimpleForm
+                    id="SimpleFormChange354DP"
+                    editable="true"
+                    layout="ResponsiveGridLayout"
+                    singleContainerFullSize="false"
+                >
+                    <f:content>
+                        <Label text="Down Payment Type" />
+                        <ComboBox
+                            id="idSelectDPType"
+                            change="onChangeDPType"
+                        >
+                            <items>
+                                <core:Item
+                                    text="Down Payment"
+                                    key="DP"
+                                />
+                                <core:Item
+                                    text="Addendum"
+                                    key="ADD"
+                                />
+                                <core:Item
+                                    text="Variation"
+                                    key="VAR"
+                                />
+                            </items>
+                        </ComboBox>
+
+                        <Label text="{i18n>Addendum}" />
+                        <ComboBox
+                            id="idAddendumSelected"
+                            visible="false"
+                            change="onAddendumChange"
+                            items="{path: '/ValueHelpSet', filters: [{path: 'ValueHelpType', operator: 'EQ', value1: 'ContAddendum'}], templateShareable: false}"
+                        >
+                            <items>
+                                <core:Item
+                                    text="{IdText}"
+                                    key="{IdNumber}"
+                                />
+                            </items>
+                        </ComboBox>
+
+                        <Label text="{i18n>Variation}" />
+                        <ComboBox
+                            id="idVariationSelected"
+                            visible="false"
+                            change="onVariationChange"
+                            items="{path: '/ValueHelpSet', filters: [{path: 'ValueHelpType', operator: 'EQ', value1: 'ContVariation'}], templateShareable: false}"
+                        >
+                            <items>
+                                <core:Item
+                                    text="{IdText}"
+                                    key="{IdNumber}"
+                                />
+                            </items>
+                        </ComboBox>
+
+                        <Label text="{i18n>Amount}" />
+                        <Input
+                            id="idInputTotalVariationAmount"
+                            visible="false"
+                            enabled="false"
+                        />
+
+                        <Label text="Amount" />
+                        <Input
+                            id="idInputAmount"
+                            enabled="false"
+                        />
+                        <Label
+                            required="true"
+                            text="Percentage"
+                        />
+                        <Input
+                            type="Number"
+                            id="idInputPercentage"
+                            change="onCalculateAmountDP"
+                        />
+                        <Label
+                            required="true"
+                            text="Date"
+                        />
+                        <DatePicker
+                            displayFormat="yyyy-MM-dd"
+                            id="idInputDate"
+                            valueFormat="yyyy-MM-dd"
+                        />
+                    </f:content>
+                </f:SimpleForm>
+            </VBox>
+        </content>
+        <buttons>
+            <Button
+                text="Add"
+                type="Accept"
+                id="idAddDownPayment"
+                press="onAddDownPayment"
+            />
+            <Button
+                text="Cancel"
+                type="Reject"
+                press="handleCloseFragments"
+            />
+        </buttons>
+    </Dialog>
+</core:FragmentDefinition>

@@ -1,0 +1,136 @@
+<core:FragmentDefinition
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:layout="sap.ui.layout">
+
+    <layout:Grid
+        id="financialSummaryGrid"
+        width="100%"
+        defaultSpan="XL3 L3 M6 S12"
+        containerQuery="true"
+        hSpacing="0.5"
+        vSpacing="1"
+        class="sapUiRespGridPadding">
+
+        <f:Card id="originalValueCard" width="100%">
+            <f:content>
+                <VBox
+                    id="originalValueContent"
+                    class="sapUiTinyMargin">
+                    <Label
+                        id="originalValueLabel"
+                        text="{i18n>originalValueLabel}" />
+                    <ObjectNumber
+                        id="originalValueNumber"
+                        number="0.00"
+                        unit="EGP"
+                        emphasized="true" />
+                </VBox>
+            </f:content>
+        </f:Card>
+
+        <f:Card id="variationValueCard" width="100%">
+            <f:content>
+                <VBox
+                    id="variationValueContent"
+                    class="sapUiTinyMargin">
+                    <Label
+                        id="variationValueLabel"
+                        text="{i18n>variationValue}" />
+                    <ObjectNumber
+                        id="variationValueNumber"
+                        number="0.00"
+                        unit="EGP"
+                        emphasized="true" />
+                </VBox>
+            </f:content>
+        </f:Card>
+
+        <f:Card id="addendumValueCard" width="100%">
+            <f:content>
+                <VBox
+                    id="addendumValueContent"
+                    class="sapUiTinyMargin">
+                    <Label
+                        id="addendumValueLabel"
+                        text="{i18n>addendumValue}" />
+                    <ObjectNumber
+                        id="addendumValueNumber"
+                        number="0.00"
+                        unit="EGP"
+                        emphasized="true" />
+                </VBox>
+            </f:content>
+        </f:Card>
+
+        <f:Card id="totalRevisedValueCard" width="100%">
+            <f:content>
+                <VBox
+                    id="totalRevisedValueContent"
+                    class="sapUiTinyMargin">
+                    <Label
+                        id="totalRevisedValueLabel"
+                        text="{i18n>totalRevisedValue}" />
+                    <ObjectNumber
+                        id="totalRevisedValueNumber"
+                        number="0.00"
+                        unit="EGP"
+                        emphasized="true" />
+                </VBox>
+            </f:content>
+        </f:Card>
+
+        <f:Card id="totalContractValueCard" width="100%">
+            <f:content>
+                <VBox
+                    id="totalContractValueContent"
+                    class="sapUiTinyMargin">
+                    <Label
+                        id="totalContractValueLabel"
+                        text="{i18n>totalContractValue}" />
+                    <ObjectNumber
+                        id="totalContractValueNumber"
+                        number="0.00"
+                        unit="EGP"
+                        emphasized="true" />
+                </VBox>
+            </f:content>
+        </f:Card>
+
+        <f:Card id="submittedIpcsValueCard" width="100%">
+            <f:content>
+                <VBox
+                    id="submittedIpcsValueContent"
+                    class="sapUiTinyMargin">
+                    <Label
+                        id="submittedIpcsValueLabel"
+                        text="{i18n>submittedIpcsValue}" />
+                    <ObjectNumber
+                        id="submittedIpcsValueNumber"
+                        number="0.00"
+                        unit="EGP"
+                        emphasized="true" />
+                </VBox>
+            </f:content>
+        </f:Card>
+
+        <f:Card id="addedValueTaxCard" width="100%">
+            <f:content>
+                <VBox
+                    id="addedValueTaxContent"
+                    class="sapUiTinyMargin">
+                    <Label
+                        id="addedValueTaxLabel"
+                        text="{i18n>addedValueTax}" />
+                    <ObjectNumber
+                        id="addedValueTaxNumber"
+                        number="0.00"
+                        unit="EGP"
+                        emphasized="true" />
+                </VBox>
+            </f:content>
+        </f:Card>
+
+    </layout:Grid>
+</core:FragmentDefinition>

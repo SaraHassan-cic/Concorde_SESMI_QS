@@ -1,0 +1,32 @@
+{
+  "quotations": [
+    {
+  "quotationId": "20000014",
+  "customerId": "1000000",
+  "customerName": "Demo Development Company",
+  "customerReference": "DEMO-REF-001",
+  "salesOrganization": "AILT",
+  "distributionChannel": "A1",
+  "division": "D1",
+  "createdOn": "2026-08-26"
+},
+    {
+      "quotationId": "20000017",
+      "customerId": "1000000",
+      "customerReference": "DEMO-REF-002",
+      "salesOrganization": "AILT",
+      "distributionChannel": "A1",
+      "division": "D1",
+      "createdOn": "2026-08-30"
+    },
+    {
+      "quotationId": "20000030",
+      "customerId": "5000000",
+      "customerReference": "DEMO-REF-003",
+      "salesOrganization": "BILT",
+      "distributionChannel": "A2",
+      "division": "D2",
+      "createdOn": "2026-09-02"
+    }
+  ]
+}

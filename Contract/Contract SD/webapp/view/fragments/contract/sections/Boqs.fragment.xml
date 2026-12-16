@@ -1,0 +1,118 @@
+<core:FragmentDefinition
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m"
+    xmlns:table="sap.ui.table"
+>
+    <!-- Bind root rows to boqs>/items and nested rows to children. -->
+    <table:TreeTable
+        id="boqsTreeTable"
+        rows="{
+                    path:'boqs>/items',
+                    parameters:{
+                    arrayNames:['children']
+                    }
+                     }"
+        selectionMode="Single"
+        selectionBehavior="RowSelector"
+        enableColumnReordering="true"
+    >
+        <!-- Toolbar buttons reference the BOQ expand and collapse event handlers. -->
+        <table:extension>
+            <OverflowToolbar>
+                <Title
+                    text="BOQs"
+                    level="H3"
+                />
+
+                <ToolbarSpacer />
+
+                <Button
+                    text="Expand All"
+                    icon="sap-icon://expand-group"
+                    press=".onExpandAllBOQs"
+                />
+
+                <Button
+                    text="Collapse All"
+                    icon="sap-icon://collapse-group"
+                    press=".onCollapseAllBOQs"
+                />
+            </OverflowToolbar>
+        </table:extension>
+        <!-- Column templates bind to each BOQ row; numeric columns use end alignment where configured. -->
+        <table:columns>
+            <table:Column>
+                <Label text="Item NO" />
+                <table:template>
+                    <Text text="{boqs>itemNo}" />
+                </table:template>
+            </table:Column>
+
+            <table:Column>
+                <Label text="Division" />
+                <table:template>
+                    <Text text="{boqs>division}" />
+                </table:template>
+            </table:Column>
+
+            <table:Column>
+                <Label text="ServiceDescription" />
+                <table:template>
+                    <Input
+                        value="{boqs>description}"
+                        enabled="false"
+                    />
+                </table:template>
+            </table:Column>
+
+            <table:Column>
+                <Label text="Contract Category" />
+                <table:template>
+                    <Text text="{boqs>category}" />
+                </table:template>
+            </table:Column>
+
+            <table:Column>
+                <Label text="UOM" />
+                <table:template>
+                    <Text text="{boqs>uom}" />
+                </table:template>
+            </table:Column>
+
+            <table:Column hAlign="End">
+                <Label text="Quantity" />
+                <table:template>
+                    <Text text="{boqs>quantity}" />
+                </table:template>
+            </table:Column>
+
+            <table:Column hAlign="End">
+                <Label text="Unit Price" />
+                <table:template>
+                    <Text text="{boqs>unitprice}" />
+                </table:template>
+            </table:Column>
+
+            <table:Column hAlign="End">
+                <Label text="Amount" />
+                <table:template>
+                    <Text text="{boqs>amount}" />
+                </table:template>
+            </table:Column>
+
+            <table:Column>
+                <Label text="WBS" />
+                <table:template>
+                    <Text text="{boqs>wbs}" />
+                </table:template>
+            </table:Column>
+
+            <table:Column>
+                <Label text="Qs Quantity" />
+                <table:template>
+                    <Text text="{boqs>qsQuantity}" />
+                </table:template>
+            </table:Column>
+        </table:columns>
+    </table:TreeTable>
+</core:FragmentDefinition>

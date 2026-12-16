@@ -1,0 +1,39 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:u="sap.ui.unified"
+    xmlns:l="sap.ui.layout"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:core="sap.ui.core"
+>
+    <Dialog
+        class="sapUiSizeCompact"
+        title="{i18n>Attachments}"
+    >
+        <content>
+            <VBox class="sapUiSmallMargin">
+                <u:FileUploader
+                    multiple="false"
+                    tooltip="{i18n>UploadFile}"
+                    change="handleUploadPress"
+                    id="idRequestAttachment"
+                    icon="sap-icon://add"
+                    iconOnly="true"
+                />
+            </VBox>
+        </content>
+        <buttons>
+            <Button
+                type="Reject"
+                text="{i18n>Cancel}"
+                tooltip="{i18n>Cancel}"
+                press="onCancelAttachment"
+            />
+            <Button
+                type="Accept"
+                text="{i18n>Save}"
+                tooltip="{i18n>Save}"
+                press="onAddAttachment"
+            />
+        </buttons>
+    </Dialog>
+</core:FragmentDefinition>

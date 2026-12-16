@@ -1,0 +1,923 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:uxap="sap.uxap"
+>
+    <uxap:ObjectPageSection
+        id="contractTermsSection"
+        title="{i18n>sectionContractTerms}"
+    >
+        <uxap:subSections>
+            <!-- Applied Tax: tax types and applicable tax values. -->
+            <uxap:ObjectPageSubSection
+                id="appliedTaxSubSection"
+                title="{i18n>subSectionAppliedTax}"
+            >
+                <uxap:blocks>
+                    <VBox width="100%">
+                        <!-- Value added tax -->
+                        <Panel
+                            id="valueAddedTaxPanel"
+                            expandable="true"
+                            expanded="true"
+                            class="sapUiSmallMarginBottom"
+                        >
+                            <headerToolbar>
+                                <OverflowToolbar>
+                                    <Title
+                                        text="{i18n>valueAddedTaxTitle}"
+                                        level="H4"
+                                    />
+
+                                    <ToolbarSpacer />
+
+                                    <Button
+                                        text="{i18n>taxAdd}"
+                                        enabled="true"
+                                        press="onAddItem"
+                                    >
+                                        <customData>
+                                            <core:CustomData
+                                                key="target"
+                                                value="VAT"
+                                            />
+                                        </customData>
+                                    </Button>
+                                </OverflowToolbar>
+                            </headerToolbar>
+
+                            <content>
+                                <Table
+                                    items="{localJson>/ContHeaderToVatSet}"
+                                    noDataText="{i18n>NoDataText}"
+                                >
+                                    <columns>
+                                        <Column>
+                                            <Label text="{i18n>Type}" />
+                                        </Column>
+                                        <Column>
+                                            <Label text="{i18n>TaxPercent}" />
+                                        </Column>
+
+                                        <Column hAlign="End">
+                                            <Label text="{i18n>ActionHeader}" />
+                                        </Column>
+                                    </columns>
+                                    <items>
+                                        <ColumnListItem>
+                                            <cells>
+                                                <ComboBox
+                                                    selectedKey="{localJson>taxcode}"
+                                                    showSecondaryValues="true"
+                                                    change=".onTaxChange"
+                                                    items="{
+                                                            path: '/ValueHelpSet',
+                                                            filters: [{
+                                                                    and: true,
+                                                                    filters: [
+                                                                    { path: 'ValueHelpType', operator: 'EQ', value1: 'Tax' },
+                                                                    { path: 'SelectionParameter', operator: 'EQ', value1: 'VTAX' }
+                                                                    ]
+                                                                }],
+                                                                templateShareable: false
+                                                            }"
+                                                >
+                                                    <items>
+                                                        <!-- Changed core:Item to core:ListItem -->
+                                                        <core:ListItem
+                                                            key="{IdNumber}"
+                                                            text="{IdText}"
+                                                            additionalText="{SelectionParameter}"
+                                                        />
+                                                    </items>
+                                                </ComboBox>
+
+                                                <Input
+                                                    placeholder="{i18n>TypeHerePlaceholder}"
+                                                    class="sdcmInput"
+                                                    type="Number"
+                                                    value="{localJson>taxperc}"
+                                                    enabled="false"
+                                                />
+
+                                                <Button
+                                                    icon="sap-icon://delete"
+                                                    type="Reject"
+                                                    press="onDeleteItem"
+                                                />
+                                            </cells>
+                                        </ColumnListItem>
+                                    </items>
+                                </Table>
+                            </content>
+                        </Panel>
+
+                        <!-- Withholding tax -->
+                        <Panel
+                            id="withholdingTaxPanel"
+                            expandable="true"
+                            expanded="true"
+                        >
+                            <headerToolbar>
+                                <OverflowToolbar>
+                                    <Title
+                                        text="{i18n>withholdingTaxTitle}"
+                                        level="H4"
+                                    />
+
+                                    <ToolbarSpacer />
+
+                                    <Button
+                                        text="{i18n>taxAdd}"
+                                        type="Transparent"
+                                        press="onAddItem"
+                                    >
+                                        <customData>
+                                            <core:CustomData
+                                                key="target"
+                                                value="WHT"
+                                            />
+                                        </customData>
+                                    </Button>
+                                </OverflowToolbar>
+                            </headerToolbar>
+
+                            <content>
+                                <Table
+                                    id="WHTT"
+                                    items="{localJson>/ContHeaderToWthSet}"
+                                    noDataText="{i18n>NoDataText}"
+                                >
+                                    <columns>
+                                        <Column>
+                                            <Label text="{i18n>Type}" />
+                                        </Column>
+
+                                        <Column>
+                                            <Label text="{i18n>TaxPercent}" />
+                                        </Column>
+                                        <Column hAlign="End">
+                                            <Label text="{i18n>ActionHeader}" />
+                                        </Column>
+                                    </columns>
+                                    <items>
+                                        <ColumnListItem>
+                                            <cells>
+                                                <!-- <Input placeholder="{i18n>TypeHerePlaceholder}"
+                            value="{localJson>category}" />-->
+                                                <ComboBox
+                                                    selectedKey="{localJson>wthcode}"
+                                                    showSecondaryValues="true"
+                                                    change=".onTaxChange"
+                                                    items="{
+                                                            path: '/ValueHelpSet',
+                                                            filters: [{
+                                                                and: true,
+                                                                filters: [
+                                                                { path: 'ValueHelpType', operator: 'EQ', value1: 'Tax' },
+                                                                { path: 'SelectionParameter', operator: 'EQ', value1: 'WTAX' }
+                                                                ]
+                                                            }],
+                                                            templateShareable: false
+                                                            }"
+                                                >
+                                                    <items>
+                                                        <!-- Changed core:Item to core:ListItem -->
+                                                        <core:ListItem
+                                                            key="{IdNumber}"
+                                                            text="{IdText}"
+                                                            additionalText="{SelectionParameter}"
+                                                        />
+                                                    </items>
+                                                </ComboBox>
+
+                                                <Input
+                                                    placeholder="{i18n>TypeHerePlaceholder}"
+                                                    value="{localJson>wthperc}"
+                                                    enabled="false"
+                                                />
+
+                                                <Button
+                                                    type="Reject"
+                                                    icon="sap-icon://delete"
+                                                    press="onDeleteItem"
+                                                />
+                                            </cells>
+                                        </ColumnListItem>
+                                    </items>
+                                </Table>
+                            </content>
+                        </Panel>
+                    </VBox>
+                </uxap:blocks>
+            </uxap:ObjectPageSubSection>
+
+            <!-- Down payment , request , history. -->
+            <uxap:ObjectPageSubSection
+                id="DownPaymentSubsection"
+                title="{i18n>subSectionDownPayment}"
+            >
+                <uxap:blocks>
+                    <VBox width="100%">
+                        <!-- Down Payment -->
+                        <Panel
+                            id="DownPaymentPanel"
+                            expandable="true"
+                            expanded="true"
+                            class="sapUiSmallMarginBottom"
+                        >
+                            <headerToolbar>
+                                <OverflowToolbar>
+                                    <Title
+                                        text="{i18n>DownPaymentTitle}"
+                                        level="H4"
+                                    />
+
+                                    <ToolbarSpacer />
+
+                                    <Button
+                                        text="{i18n>Add}"
+                                        type="Transparent"
+                                        press="onOpenDownPayment"
+                                    >
+                                        <customData>
+                                            <core:CustomData
+                                                key="target"
+                                                value="createDP"
+                                            />
+                                        </customData>
+                                    </Button>
+                                </OverflowToolbar>
+                            </headerToolbar>
+
+                            <content>
+                                <Table
+                                    id="DownPaymentTable"
+                                    noDataText="{i18n>NoData}"
+                                    autoPopinMode="true"
+                                    items="{localJson>/ContHeaderToDWPSet}"
+                                >
+                                    <columns>
+                                        <Column>
+                                            <Text
+                                                text="{i18n>DownPaymentType}"
+                                            />
+                                        </Column>
+
+                                        <Column>
+                                            <Text text="{i18n>VO/AD}" />
+                                        </Column>
+
+                                        <Column>
+                                            <Text text="{i18n>Amount}" />
+                                        </Column>
+                                        <Column>
+                                            <Text text="{i18n>Dp%}" />
+                                        </Column>
+                                        <Column>
+                                            <Text text="{i18n>Date}" />
+                                        </Column>
+                                        <Column>
+                                            <Text text="{i18n>Status}" />
+                                        </Column>
+                                        <Column>
+                                            <Text text="{i18n>Action}" />
+                                        </Column>
+                                        <Column>
+                                            <Text text="{i18n>Action}" />
+                                        </Column>
+                                    </columns>
+                                    <items>
+                                        <ColumnListItem>
+                                            <cells>
+                                                <Text
+                                                    text="{localJson>categorydesc}"
+                                                />
+                                                <Text
+                                                    text="{localJson>variationname}"
+                                                />
+                                                <Input
+                                                    value="{localJson>amount}"
+                                                    type="Number"
+                                                    placeholder="{i18n>Amount}"
+                                                />
+                                                <Input
+                                                    value="{localJson>maxperc}"
+                                                    placeholder="{i18n>DPPercent}"
+                                                    type="Number"
+                                                    change="onChangePercentage"
+                                                />
+
+                                                <DatePicker
+                                                    displayFormat="yyyy-MM-dd"
+                                                    placeholder="{i18n>Date}"
+                                                    valueFormat="yyyy-MM-dd"
+                                                    value="{path:'localJson>dpdate',type:'sap.ui.model.type.Date', formatOptions:{pattern :'dd-MM-yyyy' }}"
+                                                />
+
+                                                <Text
+                                                    text="{localJson>status}"
+                                                />
+                                                <Button
+                                                    type="Reject"
+                                                    icon="sap-icon://delete"
+                                                    press="onDeleteItem"
+                                                />
+                                                <Button
+                                                    type="Ghost"
+                                                    tooltip="{i18n>CreateDPR}"
+                                                    icon="sap-icon://customer-financial-fact-sheet"
+                                                    press="onDPRPress"
+                                                />
+                                            </cells>
+                                        </ColumnListItem>
+                                    </items>
+                                </Table>
+                            </content>
+                        </Panel>
+
+                        <!-- DownPayment Request -->
+                        <Panel
+                            id="DownPaymentRequestPanel"
+                            expandable="true"
+                            expanded="true"
+                        >
+                            <headerToolbar>
+                                <OverflowToolbar>
+                                    <Title
+                                        text="{i18n>DownPaymentRequestTitle}"
+                                        level="H4"
+                                    />
+
+                                    <ToolbarSpacer />
+
+                                    <Button
+                                        text="{i18n>DownPaymentRequestAdd}"
+                                        enabled="false"
+                                    />
+                                </OverflowToolbar>
+                            </headerToolbar>
+
+                            <content>
+                                <Table
+                                    id="DownPaymentRequestTable"
+                                    noDataText="{i18n>NoData}"
+                                    autoPopinMode="true"
+                                    items="{localJson>/ContHeaderToDWPRDIVSet}"
+                                >
+                                    <columns>
+                                        <Column>
+                                            <Text
+                                                text="{i18n>DownPaymentRequestCategory}"
+                                            />
+                                        </Column>
+
+                                        <Column>
+                                            <Text
+                                                text="{i18n>DownPaymentRequestPercentage}"
+                                            />
+                                        </Column>
+
+                                        <Column>
+                                            <Text
+                                                text="{i18n>DownPaymentRequestAmount}"
+                                            />
+                                        </Column>
+                                        <Column>
+                                            <Text
+                                                text="{i18n>DownPaymentRequestDueDate}"
+                                            />
+                                        </Column>
+                                        <Column>
+                                            <Text
+                                                text="{i18n>DownPaymentRequestStatus}"
+                                            />
+                                        </Column>
+                                        <Column>
+                                            <Text
+                                                text="{i18n>Action}"
+                                            />
+                                        </Column>
+                                    </columns>
+                                    <items>
+                                        <ColumnListItem>
+                                            <cells>
+                                                <Text
+                                                    text="{localJson>categorydesc}"
+                                                />
+
+                                                <Text
+                                                    text="{localJson>perc}{'%'}"
+                                                />
+                                                <Text
+                                                    text="{localJson>amount}"
+                                                />
+                                                <!--  <Text text="{localJson>duedate}" /> -->
+                                                <DatePicker
+                                                    displayFormat="yyyy-MM-dd"
+                                                    placeholder="{i18n>Date}"
+                                                    valueFormat="yyyy-MM-dd"
+                                                    value="{path:'localJson>duedate',type:'sap.ui.model.type.Date', formatOptions:{pattern :'dd-MM-yyyy' }}"
+                                                />
+                                                <ObjectStatus
+                                                    text="{localJson>status}"
+                                                    state="Warning"
+                                                />
+                                                <Button
+                                                    icon="sap-icon://delete"
+                                                    type="Reject"
+                                                    press="onDeleteDownPaymentRequest"
+                                                />
+                                            </cells>
+                                        </ColumnListItem>
+                                    </items>
+                                </Table>
+                            </content>
+                        </Panel>
+                        <!--DownPaymentHistory-->
+                        <Panel
+                            id="DownPaymentHistoryPanel"
+                            expandable="true"
+                            expanded="true"
+                        >
+                            <headerToolbar>
+                                <OverflowToolbar>
+                                    <Title
+                                        text="{i18n>DownPaymentHistoryTitle}"
+                                        level="H4"
+                                    />
+
+                                    <ToolbarSpacer />
+
+                                    <Button
+                                        text="{i18n>DownHistoryRequestAdd}"
+                                        enabled="false"
+                                    />
+                                </OverflowToolbar>
+                            </headerToolbar>
+
+                            <content>
+                                <Table
+                                    id="downPaymentHistoryTable"
+                                    noDataText="{i18n>downPaymentNoData}"
+                                    autoPopinMode="true"
+                                >
+                                    <columns>
+                                        <Column>
+                                            <Text
+                                                text="{i18n>downPaymentItemNo}"
+                                            />
+                                        </Column>
+                                        <Column>
+                                            <Text
+                                                text="{i18n>downPaymentDprNo}"
+                                            />
+                                        </Column>
+                                        <Column>
+                                            <Text
+                                                text="{i18n>downPaymentAmount}"
+                                            />
+                                        </Column>
+                                        <Column>
+                                            <Text
+                                                text="{i18n>downPaymentStatus}"
+                                            />
+                                        </Column>
+                                    </columns>
+                                </Table>
+                            </content>
+                        </Panel>
+                    </VBox>
+                </uxap:blocks>
+            </uxap:ObjectPageSubSection>
+
+            <!-- Deductions: calculation types, percentages, and amounts. -->
+            <uxap:ObjectPageSubSection
+                id="autoDeductionsSubSection"
+                title="{i18n>subSectionAutoDeductions}"
+            >
+                <uxap:blocks>
+                    <Panel
+                        id="autoDeductionPanel"
+                        expandable="true"
+                        expanded="true"
+                        class="sapUiSmallMarginBottom"
+                    >
+                        <headerToolbar>
+                            <OverflowToolbar>
+                                <Title
+                                    text="{i18n>autoDeductionTitle}"
+                                    level="H4"
+                                />
+                                <ToolbarSpacer />
+                                <Button
+                                    text="{i18n>autoDeductionAdd}"
+                                    type="Transparent"
+                                    press="onAddItem"
+                                >
+                                    <customData>
+                                        <core:CustomData
+                                            key="target"
+                                            value="Deduction"
+                                        />
+                                    </customData>
+                                </Button>
+                            </OverflowToolbar>
+                        </headerToolbar>
+                        <content>
+                            <Table
+                                id="deductionTable"
+                                noDataText="No Data"
+                                autoPopinMode="true"
+                                items="{localJson>/ContHeaderToDeductionSet}"
+                            >
+                                <columns>
+                                    <Column>
+                                        <Text text="Type" />
+                                    </Column>
+                                    <Column>
+                                        <Text text="Calculation Type" />
+                                    </Column>
+                                    <Column>
+                                        <Text text="Percentage" />
+                                    </Column>
+                                    <Column>
+                                        <Text text="Amount" />
+                                    </Column>
+                                    <Column>
+                                        <Text text="Action" />
+                                    </Column>
+                                </columns>
+                                <items>
+                                    <ColumnListItem>
+                                        <cells>
+                                            <ComboBox
+                                                selectedKey="{localJson>category}"
+                                                items="{path: '/ValueHelpSet',
+                                                        filters: [{
+                                                            and: true,
+                                                            filters: [
+                                                                {path: 'ValueHelpType', operator: 'EQ', value1: 'Category'},
+                                                                {path: 'SelectionParameter', operator: 'EQ', value1: 'DED'}
+                                                            ]
+                                                        }],
+                                                        templateShareable: false}"
+                                            >
+                                                <items>
+                                                    <core:Item
+                                                        text="{IdText}"
+                                                        key="{IdNumber}"
+                                                    />
+                                                </items>
+                                            </ComboBox>
+                                            <ComboBox
+                                                change="onChangeCalculationType"
+                                                selectedKey="{localJson>calculationtype}"
+                                                items="{localJson>/calculationTypeSet}"
+                                            >
+                                                <items>
+                                                    <core:Item
+                                                        text="{localJson>text}"
+                                                        key="{localJson>id}"
+                                                    />
+                                                </items>
+                                            </ComboBox>
+
+                                            <Input
+                                                value="{localJson>perc}"
+                                                change="onChangePercentage"
+                                                type="Number"
+                                                placeholder="{i18n>TypeHerePlaceholder}"
+                                                enabled="{= ${localJson>calculationtype} === 'PER' ?  true : false}"
+                                            />
+                                            <Input
+                                                value="{localJson>amount}"
+                                                type="Number"
+                                                placeholder="{i18n>TypeHerePlaceholder}"
+                                                class="sdcmInput"
+                                                enabled="{= ${localJson>calculationtype} === 'AMT' ?  true : false}"
+                                            />
+                                            <Button
+                                                type="Reject"
+                                                icon="sap-icon://delete"
+                                                press="onDeleteItem"
+                                            />
+                                        </cells>
+                                    </ColumnListItem>
+                                </items>
+                            </Table>
+                        </content>
+                    </Panel>
+                </uxap:blocks>
+            </uxap:ObjectPageSubSection>
+
+            <!-- Retentions: retention types and percentages. -->
+            <uxap:ObjectPageSubSection
+                id="retentionsSubSection"
+                title="{i18n>subSectionRetentions}"
+            >
+                <uxap:blocks>
+                    <Panel
+                        expandable="true"
+                        expanded="true"
+                        class="sapUiSmallMarginBottom"
+                    >
+                        <headerToolbar>
+                            <OverflowToolbar>
+                                <Title
+                                    text="{i18n>RetentionTitle}"
+                                    level="H4"
+                                />
+                                <ToolbarSpacer />
+                                <Button
+                                    text="{i18n>RetentionAdd}"
+                                    type="Transparent"
+                                    press="onAddItem"
+                                >
+                                    <customData>
+                                        <core:CustomData
+                                            key="target"
+                                            value="Retention"
+                                        />
+                                    </customData>
+                                </Button>
+                            </OverflowToolbar>
+                        </headerToolbar>
+                        <content>
+                            <Table
+                                id="retentionsTable"
+                                noDataText="No Data"
+                                autoPopinMode="true"
+                                items="{localJson>/ContHeaderToRetentionSet}"
+                            >
+                                <columns>
+                                    <Column>
+                                        <Text text="Type" />
+                                    </Column>
+                                    <Column>
+                                        <Text text="Percentage" />
+                                    </Column>
+                                    <Column>
+                                        <Text text="Action" />
+                                    </Column>
+                                </columns>
+                                <items>
+                                    <ColumnListItem>
+                                        <cells>
+                                            <ComboBox
+                                                selectedKey="{localJson>category}"
+                                                items="{path: '/ValueHelpSet',
+                                                        filters: [{
+                                                            and: true,
+                                                            filters: [
+                                                                {path: 'ValueHelpType', operator: 'EQ', value1: 'Category'},
+                                                                {path: 'SelectionParameter', operator: 'EQ', value1: 'RT'}
+                                                            ]
+                                                        }],
+                                                        templateShareable: false}"
+                                            >
+                                                <items>
+                                                    <core:Item
+                                                        text="{IdText}"
+                                                        key="{IdNumber}"
+                                                    />
+                                                </items>
+                                            </ComboBox>
+                                            <Input
+                                                change="onChangePercentage"
+                                                value="{localJson>perc}"
+                                                type="Number"
+                                            />
+
+                                            <Button
+                                                type="Reject"
+                                                icon="sap-icon://delete"
+                                                press="onDeleteItem"
+                                            />
+                                        </cells>
+                                    </ColumnListItem>
+                                </items>
+                            </Table>
+                        </content>
+                    </Panel>
+                </uxap:blocks>
+            </uxap:ObjectPageSubSection>
+
+            <!-- Tolerance: tolerance categories and percentages. -->
+            <uxap:ObjectPageSubSection
+                id="toleranceSubSection"
+                title="{i18n>subSectionTolerance}"
+            >
+                <uxap:blocks>
+                    <Panel
+                        expandable="true"
+                        expanded="true"
+                        class="sapUiSmallMarginBottom"
+                    >
+                        <headerToolbar>
+                            <OverflowToolbar>
+                                <Title
+                                    text="{i18n>ToleranceTitle}"
+                                    level="H4"
+                                />
+                                <ToolbarSpacer />
+                                <Button
+                                    text="{i18n>autoDeductionAdd}"
+                                    type="Transparent"
+                                    press="onAddItem"
+                                >
+                                    <customData>
+                                        <core:CustomData
+                                            key="target"
+                                            value="Tolerance"
+                                        />
+                                    </customData>
+                                </Button>
+                            </OverflowToolbar>
+                        </headerToolbar>
+                        <content>
+                            <Table
+                                id="toleranceTable"
+                                noDataText="No Data"
+                                autoPopinMode="true"
+                                items="{localJson>/ContHeaderToToleranceSet}"
+                            >
+                                <columns>
+                                    <Column>
+                                        <Text text="Category" />
+                                    </Column>
+                                    <Column>
+                                        <Text text="%" />
+                                    </Column>
+                                    <Column>
+                                        <Text text="Action" />
+                                    </Column>
+                                </columns>
+                                <items>
+                                    <ColumnListItem>
+                                        <cells>
+                                            <ComboBox
+                                                selectedKey="{localJson>category}"
+                                                items="{path: '/ValueHelpSet',
+                                                        filters: [{
+                                                            and: true,
+                                                            filters: [
+                                                                {path: 'ValueHelpType', operator: 'EQ', value1: 'Category'},
+                                                                {path: 'SelectionParameter', operator: 'EQ', value1: 'CONTRL'}
+                                                            ]
+                                                        }],
+                                                        templateShareable: false}"
+                                            >
+                                                <items>
+                                                    <core:Item
+                                                        text="{IdText}"
+                                                        key="{IdNumber}"
+                                                    />
+                                                </items>
+                                            </ComboBox>
+                                            <Input
+                                                placeholder="{i18n>TypeHerePlaceholder}"
+                                                change="onChangePercentage"
+                                                type="Number"
+                                                class="sdcmInput"
+                                                value="{localJson>perc}"
+                                            />
+                                            <Button
+                                                type="Reject"
+                                                icon="sap-icon://delete"
+                                                press="onDeleteItem"
+                                            />
+                                        </cells>
+                                    </ColumnListItem>
+                                </items>
+                            </Table>
+                        </content>
+                    </Panel>
+                </uxap:blocks>
+            </uxap:ObjectPageSubSection>
+
+            <!-- Social Insurance: calculation types, percentages, and amounts. -->
+            <uxap:ObjectPageSubSection
+                id="socialInsuranceSubSection"
+                title="{i18n>subSectionSocialInsurance}"
+            >
+                <uxap:blocks>
+                    <Panel
+                        expandable="true"
+                        expanded="true"
+                        class="sapUiSmallMarginBottom"
+                    >
+                        <headerToolbar>
+                            <OverflowToolbar>
+                                <Title
+                                    text="{i18n>SocialInsuranceTitle}"
+                                    level="H4"
+                                />
+                                <ToolbarSpacer />
+                                <Button
+                                    text="{i18n>SocialInsuranceAdd}"
+                                    type="Transparent"
+                                    press="onAddItem"
+                                >
+                                    <customData>
+                                        <core:CustomData
+                                            key="target"
+                                            value="SocialInsurance"
+                                        />
+                                    </customData>
+                                </Button>
+                            </OverflowToolbar>
+                        </headerToolbar>
+                        <content>
+                            <Table
+                                id="socialInsuranceTable"
+                                noDataText="No Data"
+                                autoPopinMode="true"
+                                items="{localJson>/ContHeaderToSocialInsuranceSet}"
+                            >
+                                <columns>
+                                    <Column>
+                                        <Text text="Type" />
+                                    </Column>
+                                    <Column>
+                                        <Text text="Calculation Type" />
+                                    </Column>
+                                    <Column>
+                                        <Text text="Percentage" />
+                                    </Column>
+                                    <Column>
+                                        <Text text="Amount" />
+                                    </Column>
+                                    <Column>
+                                        <Text text="Action" />
+                                    </Column>
+                                </columns>
+                                <items>
+                                    <ColumnListItem>
+                                        <cells>
+                                            <!--<Input
+                          value="{localJson>category}"
+                            placeholder="{i18n>TypeHerePlaceholder}"
+                          />-->
+                                            <ComboBox
+                                                selectedKey="{localJson>category}"
+                                                items="{path: '/ValueHelpSet',
+                                                        filters: [{
+                                                            and: true,
+                                                            filters: [
+                                                                {path: 'ValueHelpType', operator: 'EQ', value1: 'Category'},
+                                                                {path: 'SelectionParameter', operator: 'EQ', value1: 'SPR'}
+                                                            ]
+                                                        }],
+                                                        templateShareable: false}"
+                                            >
+                                                <items>
+                                                    <core:Item
+                                                        text="{IdText}"
+                                                        key="{IdNumber}"
+                                                    />
+                                                </items>
+                                            </ComboBox>
+
+                                            <ComboBox
+                                                change="onChangeCalculationType"
+                                                selectedKey="{localJson>calculationtype}"
+                                                items="{localJson>/calculationTypeSet}"
+                                            >
+                                                <items>
+                                                    <core:Item
+                                                        text="{localJson>text}"
+                                                        key="{localJson>id}"
+                                                    />
+                                                </items>
+                                            </ComboBox>
+
+                                            <Input
+                                                value="{localJson>perc}"
+                                                type="Number"
+                                                placeholder="{i18n>TypeHerePlaceholder}"
+                                                enabled="{= ${localJson>calculationtype} === 'PER' ?  true : false}"
+                                                change="onChangePercentage"
+                                            />
+                                            <Input
+                                                value="{localJson>amount}"
+                                                type="Number"
+                                                placeholder="{i18n>TypeHerePlaceholder}"
+                                                enabled="{= ${localJson>calculationtype} === 'AMT' ?  true : false}"
+                                            />
+                                            <Button
+                                                type="Reject"
+                                                icon="sap-icon://delete"
+                                                press="onDeleteItem"
+                                            />
+                                        </cells>
+                                    </ColumnListItem>
+                                </items>
+                            </Table>
+                        </content>
+                    </Panel>
+                </uxap:blocks>
+            </uxap:ObjectPageSubSection>
+        </uxap:subSections>
+    </uxap:ObjectPageSection>
+</core:FragmentDefinition>

@@ -1,0 +1,181 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:uxap="sap.uxap"
+>
+    <uxap:ObjectPageSection
+        id="documentsSection"
+        title="{i18n>sectionDocuments}"
+    >
+        <uxap:subSections>
+            <!-- Notes: note entry field and list of existing notes. -->
+            <uxap:ObjectPageSubSection
+            >
+                <uxap:blocks>
+                    <Panel
+                        expandable="true"
+                        expanded="true"
+                    >
+                        <headerToolbar>
+                            <OverflowToolbar>
+                                <Title
+                                    text="{i18n>NoteTitle}"
+                                    level="H4"
+                                />
+
+                                <ToolbarSpacer />
+
+                                <Button
+                                    text="{i18n>Add}"
+                                    type="Transparent"
+                                    press="onAddNote"
+                                     enabled="{localJson>/editable}"
+                                />
+                            </OverflowToolbar>
+                        </headerToolbar>
+                        <content>
+                            <VBox width="100%">
+                                <TextArea
+                                    id="contractNoteInput"
+                                    width="100%"
+                                    rows="5"
+                                    placeholder="Type your note here..."
+                                     editable="{localJson>/editable}"
+                                />
+
+                                <Label
+                                    id="contractNoteLabel"
+                                    text="Note"
+                                    visible="false"
+                                />
+
+                                <List
+                                    id="contractNotesList"
+                                    items="{localJson>/ContHeaderToNoteSet}"
+                                    noDataText="No notes added yet."
+                                    showNoData="true"
+                                    class="sapUiSmallMarginTop"
+                                >
+                                    <CustomListItem>
+                                        <HBox
+                                            class="sapUiSmallMargin"
+                                            justifyContent="SpaceBetween"
+                                            alignItems="Center"
+                                        >
+                                            <VBox>
+                                                <Text
+                                                    text="{
+                    path: 'localJson>createdOn',
+                    type: 'sap.ui.model.type.DateTime',
+                    formatOptions: {
+                        style: 'medium',
+                        pattern: 'dd.MM.yyyy HH:mm'
+                    }
+                }"
+                                                    class="sapUiTinyMarginTop"
+                                                />
+
+                                                <Text
+                                                    text="{localJson>notetext}"
+                                                    class="sapUiTinyMarginTop"
+                                                />
+                                            </VBox>
+
+                                            <Button
+                                                type="Reject"
+                                                icon="sap-icon://delete"
+                                                press="onDeleteNote"
+                                            />
+                                        </HBox>
+                                    </CustomListItem>
+                                </List>
+                            </VBox>
+                        </content>
+                    </Panel>
+                </uxap:blocks>
+            </uxap:ObjectPageSubSection>
+
+            <!-- Attachments: document numbers, titles, and actions. -->
+
+            <uxap:ObjectPageSubSection
+                id="documentAttachment"
+                title="{i18n>subSectionDocumentAttachment}"
+            >
+                <uxap:blocks>
+                    <Panel
+                        id="DocumentAttachmentPanel"
+                        expandable="true"
+                        expanded="true"
+                    >
+                        <headerToolbar>
+                            <OverflowToolbar>
+                                <Title
+                                    text="{i18n>DocumentAttachmentTitle}"
+                                    level="H4"
+                                />
+
+                                <ToolbarSpacer />
+
+                                <Button
+                                    text="{i18n>Add}"
+                                    type="Transparent"
+                                    press="handleAddAttachmentPress"
+                                />
+                            </OverflowToolbar>
+                        </headerToolbar>
+
+                        <content>
+                            <Table
+                                id="attachmentsTable"
+                                noDataText="No files uploaded yet."
+                                autoPopinMode="true"
+                                items="{localJson>/AttachmentSet}"
+                            >
+                                <columns>
+                                    <Column>
+                                        <Text text="{i18n>DocumentNO}" />
+                                    </Column>
+
+                                    <Column hAlign="End">
+                                        <Text text="{i18n>ActionHeader}" />
+                                    </Column>
+                                </columns>
+                                <items>
+                                    <ColumnListItem
+                                        visible="{= ${localJson>flg} !== 'D'}"
+                                    >
+                                        <cells>
+                                            <Link
+                                                text="{localJson>attachmentvfilename}.{localJson>attachmentextension}"
+                                                press="_onAttachmentItemPress"
+                                            />
+
+                                            <Button
+                                                icon="sap-icon://delete"
+                                                type="Reject"
+                                                press="onDeleteItem"
+                                            />
+                                        </cells>
+                                    </ColumnListItem>
+                                </items>
+                            </Table>
+                        </content>
+                    </Panel>
+                </uxap:blocks>
+            </uxap:ObjectPageSubSection>
+
+            <!-- Approvals: content placeholder. -->
+            <uxap:ObjectPageSubSection
+                id="documentApproval"
+                title="{i18n>subSectionDocumentApproval}"
+            >
+                <uxap:blocks>
+                    <Text
+                        id="documentsApprovalPlaceholder"
+                        text="{i18n>DocumentApprovalTitle}"
+                    />
+                </uxap:blocks>
+            </uxap:ObjectPageSubSection>
+        </uxap:subSections>
+    </uxap:ObjectPageSection>
+</core:FragmentDefinition>

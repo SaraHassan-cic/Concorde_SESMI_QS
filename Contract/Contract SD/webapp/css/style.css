@@ -1,0 +1,14 @@
+/* Enter your custom styles here
+/* Apply the same theme-aware surface to the filters and results. */
+/* .contractSection {
+    box-sizing: border-box;
+    border: 1px solid var(--sapGroup_ContentBorderColor, #d9e2ec);
+    border-radius: 0.75rem;
+    background-color: var(--sapGroup_ContentBackground, #fff);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+} */
+
+/* Reference Quotation dialog: scroll the whole content only when the screen is too small for the filters and the table. */
+.quotationDialogContent {
+    overflow-y: auto;
+}

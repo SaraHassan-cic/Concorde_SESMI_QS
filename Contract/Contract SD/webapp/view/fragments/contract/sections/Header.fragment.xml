@@ -1,0 +1,118 @@
+<core:FragmentDefinition
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m"
+    xmlns:form="sap.ui.layout.form"
+>
+    <!-- Responsive form: three columns on large screens and two on medium screens. Fields are disabled for display. -->
+    <form:SimpleForm
+        id="contractHeaderForm"
+        editable="true"
+        layout="ColumnLayout"
+        columnsXL="3"
+        columnsL="3"
+        columnsM="2"
+    >
+        <!-- Contract identity and project details. -->
+        <Label text="{i18n>headerCustomer}" />
+        <Input
+            value="{localJson>/Customer}"
+            editable="false"
+        />
+
+        <Label text="{i18n>headerContractType}" />
+        <Input
+            value="{localJson>/DocType}"
+            editable="{localJson>/editable}"
+        />
+
+        <Label text="{i18n>headerContractDescription}" />
+        <Input
+            value="{localJson>/Description}"
+            editable="{localJson>/editable}"
+        />
+
+        <Label text="{i18n>headerProject}" />
+        <Input
+            value="{localJson>/project}"
+            editable="{localJson>/editable}"
+        />
+
+        <!-- Sign-off and contract validity dates; model format yyyy-MM-dd, display format dd-MM-yyyy. -->
+        <Label text="{i18n>headerSignOffDate}" />
+        <DatePicker
+            value="{localJson>/signOffDate}"
+            valueFormat="yyyy-MM-dd"
+            displayFormat="dd-MM-yyyy"
+            editable="{localJson>/editable}"
+        />
+        <Label text="{i18n>headerValidFrom}" />
+        <DatePicker
+            value="{localJson>/validFrom}"
+            valueFormat="yyyy-MM-dd"
+            displayFormat="dd-MM-yyyy"
+            editable="{localJson>/editable}"
+        />
+
+        <Label text="{i18n>headerValidTo}" />
+        <DatePicker
+            value="{localJson>/validTo}"
+            valueFormat="yyyy-MM-dd"
+            displayFormat="dd-MM-yyyy"
+            editable="{localJson>/editable}"
+        />
+
+        <!-- Creation and last-change audit information. -->
+        <Label text="{i18n>headerCreatedOn}" />
+        <DatePicker
+            value="{localJson>/createdOn}"
+            valueFormat="yyyy-MM-dd"
+            displayFormat="dd-MM-yyyy"
+            editable="false"
+        />
+
+        <Label text="{i18n>headerCreatedBy}" />
+        <Input
+            value="{localJson>/createdBy}"
+            editable="false"
+        />
+
+        <Label text="{i18n>headerLastChangedBy}" />
+        <Input
+            value="{localJson>/lastChangedBy}"
+            editable="{localJson>/editable}"
+        />
+
+        <Label text="{i18n>headerLastChangedOn}" />
+        <DatePicker
+            value="{localJson>/lastChangedOn}"
+            valueFormat="yyyy-MM-dd"
+            displayFormat="dd-MM-yyyy"
+            editable="{localJson>/editable}"
+        />
+
+        <!-- Sales organization, distribution channel, division, and currency. -->
+        <Label text="{i18n>headerSalesOrganization}" />
+        <Input
+            value="{localJson>/salesOrganization}"
+            editable="false"
+        />
+
+        <Label text="{i18n>headerDistributionChannel}" />
+        <Input
+            value="{localJson>/distributionChannel}"
+            editable="false"
+        />
+
+        <Label text="{i18n>headerDivision}" />
+        <Input
+            value="{localJson>/division}"
+            editable="false"
+        />
+
+        <Label text="{i18n>headerCurrency}" />
+        <Input
+            value="{localJson>/currency}"
+            editable="false"
+        />
+    </form:SimpleForm>
+</core:FragmentDefinition>

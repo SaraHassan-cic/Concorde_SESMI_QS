@@ -1,0 +1,157 @@
+<mvc:View
+    controllerName="cic.sd.contract.webapp.controller.Details"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    displayBlock="true"
+    xmlns:core="sap.ui.core"
+>
+    <uxap:ObjectPageLayout
+        id="detailsObjectPage"
+        showFooter="true"
+        showAnchorBar="true"
+        showAnchorBarPopover="true"
+        upperCaseAnchorBar="false"
+    >
+        <!-- Page title displayed above the contract summary. -->
+        <uxap:headerTitle>
+            <uxap:ObjectPageDynamicHeaderTitle id="detailsHeaderTitle">
+                <uxap:heading>
+                    <Title
+                        id="detailsPageTitle"
+                        text="{i18n>detailsTitle}"
+                        level="H1"
+                    />
+                </uxap:heading>
+            </uxap:ObjectPageDynamicHeaderTitle>
+        </uxap:headerTitle>
+
+        <!-- Contract identity, status, and shared financial summary. -->
+
+        <uxap:headerContent>
+            <VBox
+                id="detailsHeaderContent"
+                width="100%"
+            >
+                <HBox
+                    id="contractIdentity"
+                    justifyContent="SpaceBetween"
+                    wrap="Wrap"
+                    class="sapUiSmallMarginBottom"
+                >
+                    <VBox id="contractIdentitydetails">
+                        <Label
+                            id="contractNumberLabel"
+                            text="Contract {localJson>/ContractNo}"
+                            design="Bold"
+                            class="sapUiSmallMarginEnd"
+                        />
+                        <Text
+                            id="contractComponycode"
+                            text="Company Code: {localJson>/CompCode}"
+                        />
+                    </VBox>
+
+                    <ObjectStatus
+                        id="contractStatus"
+                        text="Status : {localJson>/Status}"
+                    />
+                </HBox>
+                <!-- Reuse the common financial summary fragment. -->
+                <core:Fragment
+                    id="financialSummaryFragment"
+                    fragmentName="cic.sd.contract.webapp.view.fragments.contract.FinancialSummary"
+                    type="XML"
+                />
+            </VBox>
+        </uxap:headerContent>
+
+        <!-- Main sections appear as navigation items in the anchor bar. -->
+        <uxap:sections>
+            <!-- Header: shared contract information form. -->
+            <uxap:ObjectPageSection
+                id="contractHeaderMainSection"
+                title="{i18n>subsectionHeader}"
+            >
+                <uxap:subSections>
+                    <uxap:ObjectPageSubSection
+                        id="HeaderSubsection"
+                        showTitle="false"
+                    >
+                        <uxap:blocks>
+                            <core:Fragment
+                                id="contractHeader"
+                                fragmentName="cic.sd.contract.webapp.view.fragments.contract.sections.Header"
+                                type="XML"
+                            />
+                        </uxap:blocks>
+                    </uxap:ObjectPageSubSection>
+                </uxap:subSections>
+            </uxap:ObjectPageSection>
+
+            <!-- BOQs: hierarchical quotation items and their child service lines. -->
+            <uxap:ObjectPageSection
+                id="boqsMainSection"
+                title="{i18n>subsectionBOQs}"
+            >
+                <uxap:subSections>
+                    <uxap:ObjectPageSubSection
+                        id="boqsSubsection"
+                        showTitle="false"
+                    >
+                        <uxap:blocks>
+                            <core:Fragment
+                                id="contractBoqs"
+                                fragmentName="cic.sd.contract.webapp.view.fragments.contract.sections.Boqs"
+                                type="XML"
+                            />
+                        </uxap:blocks>
+                    </uxap:ObjectPageSubSection>
+                </uxap:subSections>
+            </uxap:ObjectPageSection>
+
+            <!-- Variation Orders: summary table with approval and action columns. -->
+            <core:Fragment
+                fragmentName="cic.sd.contract.webapp.view.fragments.contract.sections.VariationOrders"
+                type="XML" />
+
+            <!-- Addendum: summary table with approval and action columns. -->
+            <core:Fragment
+                fragmentName="cic.sd.contract.webapp.view.fragments.contract.sections.Addendum"
+                type="XML" />
+
+            <!-- Contract Terms: taxes, payments, deductions, and other financial conditions. -->
+            <core:Fragment
+                fragmentName="cic.sd.contract.webapp.view.fragments.contract.sections.ContractTerms"
+                type="XML" />
+            <!-- Documents: contract notes, attachments, and approvals. -->
+            <core:Fragment
+                fragmentName="cic.sd.contract.webapp.view.fragments.contract.sections.Documents"
+                type="XML" />
+        </uxap:sections>
+
+        <!-- Footer actions: edit and release the contract. -->
+        <uxap:footer>
+            <OverflowToolbar id="detailsFooter">
+                <ToolbarSpacer id="detailsFooterSpacer" />
+                <Button
+                    id="editContractButton"
+                    text="{i18n>editContract}"
+                    visible="{= !${localJson>/editable} }"
+                    press=".onEditContract"
+                />
+
+                <Button
+                    id="releaseContractButton"
+                    visible="{= !${localJson>/editable} }"
+                    text="{i18n>releaseContract}"
+                    type="Emphasized"
+                />
+                <Button text="{i18n>Save}" type="Emphasized" press="onSubmit"
+                    visible="{= ${localJson>/editable} === true}" />
+                <Button type="Reject" visible="{= ${localJson>/editable} === true}"
+                    press="onCancelPress" text="{i18n>Cancel}" />
+            </OverflowToolbar>
+        </uxap:footer>
+    </uxap:ObjectPageLayout>
+</mvc:View>

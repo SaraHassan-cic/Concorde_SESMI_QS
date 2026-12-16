@@ -1,0 +1,269 @@
+{
+  "contracts": [
+    {
+      "contractNumber": "DEMO-001",
+      "salesDocument": "",
+      "description": "Residential construction works",
+      "contractType": "LUMP_SUM",
+      "customerId": "5000000",
+      "customer": "Demo Development Company",
+      "company": "1000",
+      "department": "CONSTRUCTION",
+      "projectType": "RESIDENTIAL",
+      "contractScopeType": "FULL_SCOPE",
+      "createdBy": "demo.user",
+      "createdOn": "2026-09-01",
+      "status": "CREATED",
+      "currency": "EGP"
+    },
+    {
+      "contractNumber": "DEMO-002",
+      "salesDocument": "900002",
+      "description": "Commercial building maintenance",
+      "contractType": "REMEASUREMENT",
+      "customerId": "5000001",
+      "customer": "Demo Commercial Company",
+      "company": "1000",
+      "department": "MAINTENANCE",
+      "projectType": "COMMERCIAL",
+      "contractScopeType": "SERVICES_ONLY",
+      "createdBy": "demo.admin",
+      "createdOn": "2026-09-10",
+      "status": "RELEASED",
+      "currency": "EGP"
+    },
+    {
+      "contractNumber": "DEMO-003",
+      "salesDocument": "",
+      "description": "Industrial electrical installation",
+      "contractType": "LUMP_SUM",
+      "customerId": "5000002",
+      "customer": "Demo Industrial Company",
+      "company": "2000",
+      "department": "ELECTRICAL",
+      "projectType": "INDUSTRIAL",
+      "contractScopeType": "SUPPLY_AND_INSTALL",
+      "createdBy": "demo.user",
+      "createdOn": "2026-09-20",
+      "status": "CREATED",
+      "currency": "EGP"
+    },
+    {
+      "contractNumber": "DEMO-004",
+      "salesDocument": "900004",
+      "description": "Residential plumbing maintenance",
+      "contractType": "REMEASUREMENT",
+      "customerId": "5000000",
+      "customer": "Demo Development Company",
+      "company": "2000",
+      "department": "MAINTENANCE",
+      "projectType": "RESIDENTIAL",
+      "contractScopeType": "SERVICES_ONLY",
+      "createdBy": "demo.engineer",
+      "createdOn": "2026-10-01",
+      "status": "RELEASED",
+      "currency": "EGP"
+    },
+    {
+      "contractNumber": "DEMO-005",
+      "salesDocument": "",
+      "description": "Commercial lighting supply",
+      "contractType": "LUMP_SUM",
+      "customerId": "5000001",
+      "customer": "Demo Commercial Company",
+      "company": "1000",
+      "department": "ELECTRICAL",
+      "projectType": "COMMERCIAL",
+      "contractScopeType": "SUPPLY_ONLY",
+      "createdBy": "demo.admin",
+      "createdOn": "2026-10-10",
+      "status": "CREATED",
+      "currency": "EGP"
+    },
+    {
+      "contractNumber": "DEMO-006",
+      "salesDocument": "900004",
+      "description": "Residential plumbing maintenance",
+      "contractType": "REMEASUREMENT",
+      "customerId": "5000000",
+      "customer": "Demo Development Company",
+      "company": "2000",
+      "department": "MAINTENANCE",
+      "projectType": "RESIDENTIAL",
+      "contractScopeType": "SERVICES_ONLY",
+      "createdBy": "demo.engineer",
+      "createdOn": "2026-10-01",
+      "status": "RELEASED",
+      "currency": "EGP"
+    }
+  ],
+  "contractFinancialSummary": [
+    {
+      "contractNumber": "DEMO-001",
+      "originalValue": 1000000,
+      "variationValue": 0,
+      "addendumValue": 0,
+      "totalRevisedValue": 1000000,
+      "totalContractValue": 1000000,
+      "submittedIpcsValue": 0,
+      "addedValueTax": 0,
+      "currency": "EGP"
+    },
+    {
+      "contractNumber": "DEMO-002",
+      "originalValue": 500000,
+      "variationValue": 0,
+      "addendumValue": 0,
+      "totalRevisedValue": 500000,
+      "totalContractValue": 500000,
+      "submittedIpcsValue": 150000,
+      "addedValueTax": 0,
+      "currency": "EGP"
+    },
+    {
+      "contractNumber": "DEMO-003",
+      "originalValue": 750000,
+      "variationValue": 0,
+      "addendumValue": 0,
+      "totalRevisedValue": 750000,
+      "totalContractValue": 750000,
+      "submittedIpcsValue": 0,
+      "addedValueTax": 0,
+      "currency": "EGP"
+    },
+    {
+      "contractNumber": "DEMO-004",
+      "originalValue": 250000,
+      "variationValue": 0,
+      "addendumValue": 0,
+      "totalRevisedValue": 250000,
+      "totalContractValue": 250000,
+      "submittedIpcsValue": 50000,
+      "addedValueTax": 0,
+      "currency": "EGP"
+    },
+    {
+      "contractNumber": "DEMO-005",
+      "originalValue": 180000,
+      "variationValue": 0,
+      "addendumValue": 0,
+      "totalRevisedValue": 180000,
+      "totalContractValue": 180000,
+      "submittedIpcsValue": 0,
+      "addedValueTax": 0,
+      "currency": "EGP"
+    }
+  ],
+  "ValueHelpSet": [
+    {
+      "type": "customer",
+      "key": "5000000",
+      "text": "Demo Development Company"
+    },
+    {
+      "type": "customer",
+      "key": "5000001",
+      "text": "Demo Commercial Company"
+    },
+    {
+      "type": "customer",
+      "key": "5000002",
+      "text": "Demo Industrial Company"
+    },
+    {
+      "type": "company",
+      "key": "1000",
+      "text": "Demo Company 1000"
+    },
+    {
+      "type": "company",
+      "key": "2000",
+      "text": "Demo Company 2000"
+    },
+    {
+      "type": "contractType",
+      "key": "LUMP_SUM",
+      "text": "Lump Sum"
+    },
+    {
+      "type": "contractType",
+      "key": "REMEASUREMENT",
+      "text": "Remeasurement"
+    },
+    {
+      "type": "department",
+      "key": "CONSTRUCTION",
+      "text": "Construction"
+    },
+    {
+      "type": "department",
+      "key": "MAINTENANCE",
+      "text": "Maintenance"
+    },
+    {
+      "type": "department",
+      "key": "ELECTRICAL",
+      "text": "Electrical"
+    },
+    {
+      "type": "projectType",
+      "key": "RESIDENTIAL",
+      "text": "Residential"
+    },
+    {
+      "type": "projectType",
+      "key": "COMMERCIAL",
+      "text": "Commercial"
+    },
+    {
+      "type": "projectType",
+      "key": "INDUSTRIAL",
+      "text": "Industrial"
+    },
+    {
+      "type": "contractScopeType",
+      "key": "FULL_SCOPE",
+      "text": "Full Scope"
+    },
+    {
+      "type": "contractScopeType",
+      "key": "SERVICES_ONLY",
+      "text": "Services Only"
+    },
+    {
+      "type": "contractScopeType",
+      "key": "SUPPLY_AND_INSTALL",
+      "text": "Supply and Installation"
+    },
+    {
+      "type": "contractScopeType",
+      "key": "SUPPLY_ONLY",
+      "text": "Supply Only"
+    },
+    {
+      "type": "status",
+      "key": "CREATED",
+      "text": "Created"
+    },
+    {
+      "type": "status",
+      "key": "RELEASED",
+      "text": "Released"
+    },
+    {
+      "type": "createdBy",
+      "key": "demo.user",
+      "text": "demo.user"
+    },
+    {
+      "type": "createdBy",
+      "key": "demo.admin",
+      "text": "demo.admin"
+    },
+    {
+      "type": "createdBy",
+      "key": "demo.engineer",
+      "text": "demo.engineer"
+    }
+  ]
+}

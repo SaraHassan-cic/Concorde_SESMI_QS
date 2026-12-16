@@ -1,0 +1,38 @@
+{
+  "items": [
+    {
+      "quotationId": "20000014",
+      "itemNo": "20000014",
+      "description": "Reference Quotation 20000014",
+      "category": "Original",
+      "children": [
+        {
+          "quotationId": "20000014",
+          "itemNo": "10",
+          "division": "D1",
+          "description": "Excavation works",
+          "category": "Original",
+          "uom": "M3",
+          "quantity": 10,
+          "unitPrice": 100,
+          "amount": 1000,
+          "wbs": "DEMO-PRJ-001.01",
+          "qsQuantity": 10
+        },
+        {
+          "quotationId": "20000014",
+          "itemNo": "20",
+          "division": "D1",
+          "description": "Backfilling works",
+          "category": "Original",
+          "uom": "M3",
+          "quantity": 2,
+          "unitPrice": 130,
+          "amount": 260,
+          "wbs": "DEMO-PRJ-001.02",
+          "qsQuantity": 2
+        }
+      ]
+    }
+  ]
+}

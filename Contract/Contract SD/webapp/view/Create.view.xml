@@ -1,0 +1,128 @@
+<mvc:View
+    controllerName="cic.sd.contract.webapp.controller.Create"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    displayBlock="true"
+    xmlns:core="sap.ui.core"
+>
+    <uxap:ObjectPageLayout
+        id="createObjectPage"
+        showFooter="true"
+        showAnchorBar="true"
+        showAnchorBarPopover="true"
+        upperCaseAnchorBar="false"
+    >
+        <!-- Page title displayed above the contract summary. -->
+        <uxap:headerTitle>
+            <uxap:ObjectPageDynamicHeaderTitle id="createHeaderTitle">
+                <uxap:heading>
+                    <Title
+                        id="createPageTitle"
+                        text="{i18n>createContractTitle}"
+                        level="H1"
+                    />
+                </uxap:heading>
+            </uxap:ObjectPageDynamicHeaderTitle>
+        </uxap:headerTitle>
+
+        <!-- Contract identity, status, and shared financial summary. -->
+
+        <uxap:headerContent>
+            <VBox
+                id="createHeaderContent"
+                width="100%"
+            >
+                <HBox
+                    id="CreatecontractIdentity"
+                    justifyContent="SpaceBetween"
+                    wrap="Wrap"
+                    class="sapUiSmallMarginBottom"
+                >
+                    <VBox id="contractIdentitycreate">
+                        <Label
+                            id="CreatecontractNumberLabel"
+                            text="Contract "
+                            design="Bold"
+                            class="sapUiSmallMarginEnd"
+                        />
+                        <Text text="Company Code:" />
+                    </VBox>
+
+                    <ObjectStatus
+                        id="CreatecontractStatus"
+                        text="Status : "
+                    />
+                </HBox>
+                <!-- Reuse the common financial summary fragment. -->
+                <core:Fragment
+                    id="createfinancialSummaryFragment"
+                    fragmentName="cic.sd.contract.webapp.view.fragments.contract.FinancialSummary"
+                    type="XML"
+                />
+            </VBox>
+        </uxap:headerContent>
+
+        <!-- Main sections appear as navigation items in the anchor bar. -->
+        <uxap:sections>
+            <!-- Header: shared contract information form. -->
+            <uxap:ObjectPageSection
+                id="HeaderMainSection"
+                title="{i18n>subsectionHeader}"
+            >
+                <uxap:subSections>
+                    <uxap:ObjectPageSubSection showTitle="false">
+                        <uxap:blocks>
+                            <core:Fragment
+                                id="createContractHeader"
+                                fragmentName="cic.sd.contract.webapp.view.fragments.contract.sections.Header"
+                                type="XML"
+                            />
+                        </uxap:blocks>
+                    </uxap:ObjectPageSubSection>
+                </uxap:subSections>
+            </uxap:ObjectPageSection>
+
+            <!-- BOQs: hierarchical quotation items and their child service lines. -->
+            <uxap:ObjectPageSection title="{i18n>subsectionBOQs}">
+                <uxap:subSections>
+                    <uxap:ObjectPageSubSection showTitle="false">
+                        <uxap:blocks>
+                            <core:Fragment
+                                fragmentName="cic.sd.contract.webapp.view.fragments.contract.sections.Boqs"
+                                type="XML"
+                            />
+                        </uxap:blocks>
+                    </uxap:ObjectPageSubSection>
+                </uxap:subSections>
+            </uxap:ObjectPageSection>
+            <core:Fragment
+                fragmentName="cic.sd.contract.webapp.view.fragments.contract.sections.VariationOrders"
+                type="XML"
+            />
+            <core:Fragment
+                fragmentName="cic.sd.contract.webapp.view.fragments.contract.sections.Addendum"
+                type="XML"
+            />
+            <core:Fragment
+                fragmentName="cic.sd.contract.webapp.view.fragments.contract.sections.ContractTerms"
+                type="XML"
+            />
+            <core:Fragment
+                fragmentName="cic.sd.contract.webapp.view.fragments.contract.sections.Documents"
+                type="XML"
+            />
+        </uxap:sections>
+
+        <uxap:footer>
+            <OverflowToolbar>
+                <ToolbarSpacer />
+                <Button
+                    text="Create"
+                    type="Emphasized"
+                    press=".onSubmit"
+                />
+            </OverflowToolbar>
+        </uxap:footer>
+    </uxap:ObjectPageLayout>
+</mvc:View>
