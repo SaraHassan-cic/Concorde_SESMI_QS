@@ -31,7 +31,7 @@
                                     text="{i18n>Add}"
                                     type="Transparent"
                                     press="onAddNote"
-                                    enabled="{localJson>/editable}"
+                                    enabled="{= ${localJson>/editable} === true }"
                                 />
                             </OverflowToolbar>
                         </headerToolbar>
@@ -87,6 +87,7 @@
                                                 type="Reject"
                                                 icon="sap-icon://delete"
                                                 press="onDeleteNote"
+                                                enabled="{= ${localJson>/editable} === true }"
                                             />
                                         </HBox>
                                     </CustomListItem>
@@ -122,6 +123,7 @@
                                     text="{i18n>Add}"
                                     type="Transparent"
                                     press="handleAddAttachmentPress"
+                                    enabled="{= ${localJson>/editable} === true }"
                                 />
                             </OverflowToolbar>
                         </headerToolbar>
@@ -156,6 +158,7 @@
                                                 icon="sap-icon://delete"
                                                 type="Reject"
                                                 press="onDeleteItem"
+                                                enabled="{= ${localJson>/editable} === true }"
                                             />
                                         </cells>
                                     </ColumnListItem>

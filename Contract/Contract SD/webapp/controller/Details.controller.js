@@ -1,8 +1,9 @@
 sap.ui.define([
     "./BaseController",
     "sap/ui/model/json/JSONModel",
-    "sap/m/MessageBox"
-], (BaseController, JSONModel, MessageBox) => {
+    "sap/m/MessageBox",
+    "sap/ui/core/format/DateFormat"
+], (BaseController, JSONModel, MessageBox, DateFormat) => {
     "use strict";
 
     return BaseController.extend(
@@ -36,18 +37,15 @@ sap.ui.define([
                             "ContHeaderToDWPNav",
                             "ContHeaderToVariationNav",
                             "ContHeaderToDeductionNav",
-                            "ContHeaderToSocialInsuranceNav"
+                            "ContHeaderToSocialInsuranceNav",
+                            "ContHeaderToVatNav",
+                            "ContHeaderToWthNav"
                         ].join(",")
 
                     },
                     success: function (oData) {
 
-                        // keep the screen state: setData replaces everything in the model
-                        oLocalModel.setData(Object.assign({}, oData, {
-                            busy: false,
-                            mode: "display",
-                            editable: false
-                        }));
+                        oLocalModel.setData(oController._mapContractData(oData));
                         oController.getView().setBusy(false);
                     },
                     error: function () {
@@ -57,6 +55,57 @@ sap.ui.define([
                 });
             },
 
+            _mapContractData: function (oData) {
+                // the date pickers need text like 2026-12-31, but OData V2 returns Date objects
+                // UTC: true keeps the same day that is saved in SAP
+                var oDateFormat = DateFormat.getDateInstance({ pattern: "yyyy-MM-dd", UTC: true });
+                var formatDate = function (vDate) {
+                    return vDate instanceof Date ? oDateFormat.format(vDate) : vDate;
+                };
+
+                var Data = {
+                    busy: false,
+                    mode: "display",
+                    editable: false
+                };
+
+                // Header
+                Data.ContractNo = oData.ContractNo;
+                Data.Status = oData.Status;
+                Data.CompCode = oData.CompCode;
+                Data.Customer = oData.Customer;
+                Data.DocType = oData.DocType;
+                Data.Description = oData.Description;
+                Data.project = oData.Project;
+                Data.salesOrganization = oData.SalesOrganization;
+                Data.distributionChannel = oData.DistributionChannel;
+                Data.division = oData.Division;
+                Data.currency = oData.Currency;
+                Data.salesdocument = oData.SalesDocument;
+                Data.createdBy = oData.CreatedBy;
+                Data.createdOn = formatDate(oData.CreatedOn);
+                Data.signOffDate = formatDate(oData.SignOffDate);
+                Data.validFrom = formatDate(oData.ValidFrom);
+                Data.validTo = formatDate(oData.ValidTo);
+                Data.lastChangedBy = oData.LastChangedBy;
+                Data.lastChangedOn = formatDate(oData.LastChangedOn);
+                Data.paymenttermscode = oData.PaymentTermsCode;
+                Data.originalcontractvalue = oData.OriginalContractValue;
+
+                // navigations
+                Data.ContHeaderToDWPSet = oData.ContHeaderToDWPNav.results || [];
+                Data.ContHeaderToDWPRDIVSet = oData.ContHeaderToDWPRDIVNav.results || [];
+                Data.ContHeaderToVariationSet = oData.ContHeaderToVariationNav.results || [];
+                Data.ContHeaderToDeductionSet = oData.ContHeaderToDeductionNav.results || [];
+                Data.ContHeaderToSocialInsuranceSet = oData.ContHeaderToSocialInsuranceNav.results || [];
+                Data.ContHeaderToVatSet = oData.ContHeaderToVatNav.results || [];
+                Data.ContHeaderToWthSet = oData.ContHeaderToWthNav.results || [];
+                Data.ContHeaderToMosSet = oData.ContHeaderToMosNav.results || [];
+                Data.ContHeaderToRetentionSet = oData.ContHeaderToRetentionNav.results || [];
+                Data.ContHeaderToToleranceSet = oData.ContHeaderToToleranceNav.results || [];
+
+                return Data;
+            },
 
             onEditContract() {
                 var oViewModel = this.getView().getModel("localJson");

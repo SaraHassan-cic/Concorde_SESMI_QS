@@ -243,7 +243,7 @@ sap.ui.define([
         onTaxChange: function (oEvent) {
 
             var dataModel = this.getModel("localJson"),
-                //   taxPercent = oEvent.getSource().getSelectedItem().getProperty("additionalText"),
+                //   TaxPercent = oEvent.getSource().getSelectedItem().getProperty("additionalText"),
                 itemsPath = oEvent.getSource().getParent().getParent().getBinding("items").sPath;
             var oComboBox = oEvent.getSource();
             var oSelectedItem = oComboBox.getSelectedItem();
@@ -252,18 +252,18 @@ sap.ui.define([
             }
             // Now additionalText works cleanly
             var sAdditionalText = oSelectedItem.getAdditionalText(),
-                taxcode = oSelectedItem.getKey();
+                TaxCode = oSelectedItem.getKey();
 
-            this.taxPercent = parseFloat(sAdditionalText) || 0;
+            this.TaxPercent = parseFloat(sAdditionalText) || "0.00";
 
             var sPath = oEvent.getSource().getBindingContext("localJson").getPath(),
                 sObject = dataModel.getProperty(sPath);
             if (itemsPath === "/ContHeaderToVatSet") {
-                sObject.taxperc = this.taxPercent;
-                sObject.taxcode = taxcode;
+                sObject.TaxPerc = this.TaxPercent;
+                sObject.TaxCode = TaxCode;
             } else if (itemsPath === "/ContHeaderToWthSet") {
-                sObject.wthperc = this.taxPercent;
-                sObject.wthcode = taxcode;
+                sObject.WthPerc = this.TaxPercent;
+                sObject.WthCode = TaxCode;
 
             }
 
@@ -991,18 +991,18 @@ sap.ui.define([
             }
             else if (itemsPath === '/ContHeaderToVatSet') {
                 newObject = {
-                    category: "VTAX",
-                    taxcode: "",
-                    taxperc: "",
-                    flg: 'A'
+                    Category: "VTAX",
+                    TaxCode: "",
+                    TaxPerc: "0.00",
+                    Flg: 'A'
                 };
             }
             else if (itemsPath === '/ContHeaderToWthSet') {
                 newObject = {
-                    category: "WTAX",
-                    wthcode: "",
-                    wthperc: "",
-                    flg: 'A'
+                    Category: "WTAX",
+                    WthCode: "",
+                    WthPerc: "0.00",
+                    Flg: 'A'
                 };
             } else if (itemsPath === '/ContHeaderToToleranceSet') {
                 newObject = {
@@ -1155,6 +1155,11 @@ sap.ui.define([
                 ContHeaderToToleranceNav: oData.ContHeaderToToleranceSet || [],
 
                 ContHeaderToMosNav: oData.ContHeaderToMosSet || [],
+
+                ContHeaderToVatNav: oData.ContHeaderToVatSet || [],
+
+                ContHeaderToWthNav: oData.ContHeaderToWthSet || [],
+
             };
         },
 

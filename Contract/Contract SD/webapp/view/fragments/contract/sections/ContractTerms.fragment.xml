@@ -33,7 +33,7 @@
 
                                     <Button
                                         text="{i18n>taxAdd}"
-                                        enabled="true"
+                                        enabled="{= ${localJson>/editable} === true }"
                                         press="onAddItem"
                                     >
                                         <customData>
@@ -67,7 +67,7 @@
                                         <ColumnListItem>
                                             <cells>
                                                 <ComboBox
-                                                    selectedKey="{localJson>taxcode}"
+                                                    selectedKey="{localJson>TaxCode}"
                                                     showSecondaryValues="true"
                                                     change=".onTaxChange"
                                                     items="{
@@ -80,8 +80,7 @@
                                                                     ]
                                                                 }],
                                                                 templateShareable: false
-                                                            }"
-                                                >
+                                                            }">
                                                     <items>
                                                         <!-- Changed core:Item to core:ListItem -->
                                                         <core:ListItem
@@ -96,7 +95,7 @@
                                                     placeholder="{i18n>TypeHerePlaceholder}"
                                                     class="sdcmInput"
                                                     type="Number"
-                                                    value="{localJson>taxperc}"
+                                                    value="{localJson>TaxPerc}"
                                                     enabled="false"
                                                 />
 
@@ -104,6 +103,7 @@
                                                     icon="sap-icon://delete"
                                                     type="Reject"
                                                     press="onDeleteItem"
+                                                    enabled="{= ${localJson>/editable} === true }"
                                                 />
                                             </cells>
                                         </ColumnListItem>
@@ -131,6 +131,7 @@
                                         text="{i18n>taxAdd}"
                                         type="Transparent"
                                         press="onAddItem"
+                                        enabled="{= ${localJson>/editable} === true }"
                                     >
                                         <customData>
                                             <core:CustomData
@@ -166,7 +167,7 @@
                                                 <!-- <Input placeholder="{i18n>TypeHerePlaceholder}"
                             value="{localJson>category}" />-->
                                                 <ComboBox
-                                                    selectedKey="{localJson>wthcode}"
+                                                    selectedKey="{localJson>WthCode}"
                                                     showSecondaryValues="true"
                                                     change=".onTaxChange"
                                                     items="{
@@ -193,7 +194,7 @@
 
                                                 <Input
                                                     placeholder="{i18n>TypeHerePlaceholder}"
-                                                    value="{localJson>wthperc}"
+                                                    value="{localJson>WthPerc}"
                                                     enabled="false"
                                                 />
 
@@ -201,6 +202,7 @@
                                                     type="Reject"
                                                     icon="sap-icon://delete"
                                                     press="onDeleteItem"
+                                                    enabled="{= ${localJson>/editable} === true }"
                                                 />
                                             </cells>
                                         </ColumnListItem>
@@ -239,6 +241,7 @@
                                         text="{i18n>Add}"
                                         type="Transparent"
                                         press="onOpenDownPayment"
+                                        enabled="{= ${localJson>/editable} === true }"
                                     >
                                         <customData>
                                             <core:CustomData
@@ -322,6 +325,7 @@
                                                     type="Reject"
                                                     icon="sap-icon://delete"
                                                     press="onDeleteItem"
+                                                    enabled="{= ${localJson>/editable} === true }"
                                                 />
                                                 <Button
                                                     type="Ghost"
@@ -427,6 +431,7 @@
                                                     icon="sap-icon://delete"
                                                     type="Reject"
                                                     press="onDeleteDownPaymentRequest"
+                                                    enabled="{= ${localJson>/editable} === true }"
                                                 />
                                             </cells>
                                         </ColumnListItem>
@@ -659,6 +664,7 @@
                                     text="{i18n>autoDeductionAdd}"
                                     type="Transparent"
                                     press="onAddItem"
+                                    enabled="{= ${localJson>/editable} === true }"
                                 >
                                     <customData>
                                         <core:CustomData
@@ -746,6 +752,7 @@
                                                 type="Reject"
                                                 icon="sap-icon://delete"
                                                 press="onDeleteItem"
+                                                enabled="{= ${localJson>/editable} === true }"
                                             />
                                         </cells>
                                     </ColumnListItem>
@@ -778,6 +785,7 @@
                                     text="{i18n>RetentionAdd}"
                                     type="Transparent"
                                     press="onAddItem"
+                                    enabled="{= ${localJson>/editable} === true }"
                                 >
                                     <customData>
                                         <core:CustomData
@@ -838,6 +846,7 @@
                                                 type="Reject"
                                                 icon="sap-icon://delete"
                                                 press="onDeleteItem"
+                                                enabled="{= ${localJson>/editable} === true }"
                                             />
                                         </cells>
                                     </ColumnListItem>
@@ -870,6 +879,7 @@
                                     text="{i18n>autoDeductionAdd}"
                                     type="Transparent"
                                     press="onAddItem"
+                                    enabled="{= ${localJson>/editable} === true }"
                                 >
                                     <customData>
                                         <core:CustomData
@@ -931,6 +941,7 @@
                                                 type="Reject"
                                                 icon="sap-icon://delete"
                                                 press="onDeleteItem"
+                                                enabled="{= ${localJson>/editable} === true }"
                                             />
                                         </cells>
                                     </ColumnListItem>
@@ -963,6 +974,7 @@
                                     text="{i18n>SocialInsuranceAdd}"
                                     type="Transparent"
                                     press="onAddItem"
+                                    enabled="{= ${localJson>/editable} === true }"
                                 >
                                     <customData>
                                         <core:CustomData
@@ -1054,6 +1066,7 @@
                                                 type="Reject"
                                                 icon="sap-icon://delete"
                                                 press="onDeleteItem"
+                                                enabled="{= ${localJson>/editable} === true }"
                                             />
                                         </cells>
                                     </ColumnListItem>
