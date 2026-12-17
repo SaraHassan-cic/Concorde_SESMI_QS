@@ -146,7 +146,7 @@
                                 </columns>
                                 <items>
                                     <ColumnListItem
-                                        visible="{= ${localJson>flg} !== 'D'}"
+                                        visible="{= ${localJson>Flg} !== 'D' }"
                                     >
                                         <cells>
                                             <Link

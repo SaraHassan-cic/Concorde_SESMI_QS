@@ -834,13 +834,13 @@ sap.ui.define([
                     text: i18nBundle.getText("Delete"),
                     type: "Emphasized",
                     press: function () {
-                        if (sObject.flg == "A") {
+                        if (sObject.Flg == "A") {
 
                             aItems.splice(sIndex, 1);
                             dataModel.setProperty(itemsPath, aItems);
                             dataModel.refresh();
                         } else {
-                            sObject.flg = "D";
+                            sObject.Flg = "D";
                             //   aItems.splice(sIndex, 1);
                             dataModel.setProperty(itemsPath, aItems);
 
@@ -895,39 +895,12 @@ sap.ui.define([
             } else if (sTarget === 'MOS') {
                 itemsPath = '/ContHeaderToMosSet';
             }
-            // else if (sTarget === 'VARIATION') {
-            //     itemsPath = '/ContHeaderToVariationSet';
-            //     newObject = {
-            //         orderno: "V01",
-            //         addvalues: "0.00",
-            //         daysno: "",
-            //         monthno: "",
-            //         wfstatus: "",
-            //         changeamount: "0.00",
-            //         omissionvalues: "0.00",
-            //         flg: "A",
-            //     };
-
-            // } else if (sTarget === 'ADDENDUM') {
-            //     itemsPath = '/ContHeaderToVariationSet';
-            //     newObject = {
-            //         orderno: "A01",
-            //         addvalues: "0.00",
-            //         daysno: "",
-            //         monthno: "",
-            //         wfstatus: "",
-            //         changeamount: "0.00",
-            //         omissionvalues: "0.00",
-            //         flg: "A",
-            //     };
-
-            // }
 
             if (itemsPath == '/ContHeaderToRetentionSet') {
                 newObject = {
-                    flg: "A",
-                    category: "",
-                    perc: "",
+                    Flg: "A",
+                    Category: "",
+                    Perc: "0.00",
                 };
             } else if (itemsPath === '/ContHeaderToDWPSet') {
 
@@ -1003,10 +976,9 @@ sap.ui.define([
                 };
             } else if (itemsPath === '/ContHeaderToToleranceSet') {
                 newObject = {
-                    contractno: "",
-                    category: "",
-                    perc: "0.00",
-                    flg: "A"
+                    Category: "",
+                    Perc: "0.00",
+                    Flg: "A"
                 };
             } else if (itemsPath === '/ContHeaderToMosSet') {
                 newObject = {

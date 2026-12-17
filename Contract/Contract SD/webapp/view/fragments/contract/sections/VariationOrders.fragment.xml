@@ -78,7 +78,7 @@
                                 </columns>
                                 <items>
                                     <ColumnListItem
-                                        visible="{= ${localJson>userorder} ? ${localJson>ordertype} === 'V' : false }"
+                                        visible="{= ${localJson>Flg} !== 'D' &amp;&amp; (${localJson>userorder} ? ${localJson>ordertype} === 'V' : false) }"
                                     >
                                         <cells>
                                             <Input

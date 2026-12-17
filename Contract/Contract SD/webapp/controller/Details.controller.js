@@ -40,7 +40,9 @@ sap.ui.define([
                             "ContHeaderToSocialInsuranceNav",
                             "ContHeaderToVatNav",
                             "ContHeaderToWthNav",
-                            "ContHeaderToMosNav"
+                            "ContHeaderToMosNav",
+                            "ContHeaderToToleranceNav",
+                            "ContHeaderToRetentionNav"
                         ].join(",")
 
                     },

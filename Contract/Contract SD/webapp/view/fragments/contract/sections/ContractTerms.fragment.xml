@@ -64,7 +64,7 @@
                                         </Column>
                                     </columns>
                                     <items>
-                                        <ColumnListItem>
+                                        <ColumnListItem visible="{= ${localJson>Flg} !== 'D' }">
                                             <cells>
                                                 <ComboBox
                                                     enabled="{= ${localJson>/editable} === true }"
@@ -163,7 +163,7 @@
                                         </Column>
                                     </columns>
                                     <items>
-                                        <ColumnListItem>
+                                        <ColumnListItem visible="{= ${localJson>Flg} !== 'D' }">
                                             <cells>
                                                 <!-- <Input placeholder="{i18n>TypeHerePlaceholder}"
                             value="{localJson>category}" />-->
@@ -293,7 +293,7 @@
                                         </Column>
                                     </columns>
                                     <items>
-                                        <ColumnListItem>
+                                        <ColumnListItem visible="{= ${localJson>Flg} !== 'D' }">
                                             <cells>
                                                 <Text
                                                     text="{localJson>categorydesc}"
@@ -410,7 +410,7 @@
                                         </Column>
                                     </columns>
                                     <items>
-                                        <ColumnListItem>
+                                        <ColumnListItem visible="{= ${localJson>flg} !== 'D' }">
                                             <cells>
                                                 <Text
                                                     text="{localJson>categorydesc}"
@@ -707,7 +707,7 @@
                                     </Column>
                                 </columns>
                                 <items>
-                                    <ColumnListItem>
+                                    <ColumnListItem visible="{= ${localJson>Flg} !== 'D' }">
                                         <cells>
                                             <ComboBox
                                                 enabled="{= ${localJson>/editable} === true }"
@@ -824,11 +824,11 @@
                                     </Column>
                                 </columns>
                                 <items>
-                                    <ColumnListItem>
+                                    <ColumnListItem visible="{= ${localJson>Flg} !== 'D' }">
                                         <cells>
                                             <ComboBox
                                                 enabled="{= ${localJson>/editable} === true }"
-                                                selectedKey="{localJson>category}"
+                                                selectedKey="{localJson>Category}"
                                                 items="{path: '/ValueHelpSet',
                                                         filters: [{
                                                             and: true,
@@ -849,7 +849,7 @@
                                             <Input
                                                 enabled="{= ${localJson>/editable} === true }"
                                                 change="onChangePercentage"
-                                                value="{localJson>perc}"
+                                                value="{localJson>Perc}"
                                                 type="Number"
                                             />
 
@@ -920,11 +920,11 @@
                                     </Column>
                                 </columns>
                                 <items>
-                                    <ColumnListItem>
+                                    <ColumnListItem visible="{= ${localJson>Flg} !== 'D' }">
                                         <cells>
                                             <ComboBox
                                                 enabled="{= ${localJson>/editable} === true }"
-                                                selectedKey="{localJson>category}"
+                                                selectedKey="{localJson>Category}"
                                                 items="{path: '/ValueHelpSet',
                                                         filters: [{
                                                             and: true,
@@ -948,7 +948,7 @@
                                                 change="onChangePercentage"
                                                 type="Number"
                                                 class="sdcmInput"
-                                                value="{localJson>perc}"
+                                                value="{localJson>Perc}"
                                             />
                                             <Button
                                                 type="Reject"
@@ -1023,7 +1023,7 @@
                                     </Column>
                                 </columns>
                                 <items>
-                                    <ColumnListItem>
+                                    <ColumnListItem visible="{= ${localJson>Flg} !== 'D' }">
                                         <cells>
                                             <!--<Input
                           value="{localJson>category}"
