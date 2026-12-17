@@ -13,6 +13,12 @@ sap.ui.define(
                         saving: false,
                         mode: "create",
                         editable: true,
+                        // Down Payment
+                        ContHeaderToDWPSet: [],
+
+                        // Down Payment Request
+                        ContHeaderToDWPRDIVSet: [],
+                        originalcontractvalue: "1000000.00", // For testing only
                     }),
                     "localJson",
                 );

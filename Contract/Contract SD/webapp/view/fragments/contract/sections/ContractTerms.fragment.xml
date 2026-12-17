@@ -296,20 +296,20 @@
                                         <ColumnListItem visible="{= ${localJson>Flg} !== 'D' }">
                                             <cells>
                                                 <Text
-                                                    text="{localJson>categorydesc}"
+                                                    text="{localJson>CategoryDesc}"
                                                 />
                                                 <Text
                                                     text="{localJson>variationname}"
                                                 />
                                                 <Input
                                                     enabled="{= ${localJson>/editable} === true }"
-                                                    value="{localJson>amount}"
+                                                    value="{localJson>Amount}"
                                                     type="Number"
                                                     placeholder="{i18n>Amount}"
                                                 />
                                                 <Input
                                                     enabled="{= ${localJson>/editable} === true }"
-                                                    value="{localJson>maxperc}"
+                                                    value="{localJson>MaxPerc}"
                                                     placeholder="{i18n>DPPercent}"
                                                     type="Number"
                                                     change="onChangePercentage"
@@ -320,11 +320,11 @@
                                                     displayFormat="yyyy-MM-dd"
                                                     placeholder="{i18n>Date}"
                                                     valueFormat="yyyy-MM-dd"
-                                                    value="{path:'localJson>dpdate',type:'sap.ui.model.type.Date', formatOptions:{pattern :'dd-MM-yyyy' }}"
+                                                    value="{path:'localJson>DpDate',type:'sap.ui.model.type.Date', formatOptions:{pattern :'dd-MM-yyyy' }}"
                                                 />
 
                                                 <Text
-                                                    text="{localJson>status}"
+                                                    text="{localJson>Status}"
                                                 />
                                                 <Button
                                                     type="Reject"
@@ -413,14 +413,14 @@
                                         <ColumnListItem visible="{= ${localJson>flg} !== 'D' }">
                                             <cells>
                                                 <Text
-                                                    text="{localJson>categorydesc}"
+                                                    text="{localJson>CategoryDesc}"
                                                 />
 
                                                 <Text
-                                                    text="{localJson>perc}{'%'}"
+                                                    text="{localJson>Perc}{'%'}"
                                                 />
                                                 <Text
-                                                    text="{localJson>amount}"
+                                                    text="{localJson>Amount}"
                                                 />
                                                 <!--  <Text text="{localJson>duedate}" /> -->
                                                 <DatePicker
@@ -428,10 +428,10 @@
                                                     displayFormat="yyyy-MM-dd"
                                                     placeholder="{i18n>Date}"
                                                     valueFormat="yyyy-MM-dd"
-                                                    value="{path:'localJson>duedate',type:'sap.ui.model.type.Date', formatOptions:{pattern :'dd-MM-yyyy' }}"
+                                                    value="{path:'localJson>DueDate',type:'sap.ui.model.type.Date', formatOptions:{pattern :'dd-MM-yyyy' }}"
                                                 />
                                                 <ObjectStatus
-                                                    text="{localJson>status}"
+                                                    text="{localJson>Status}"
                                                     state="Warning"
                                                 />
                                                 <Button
@@ -581,7 +581,7 @@
                                     </Column>
                                 </columns>
                                 <items>
-                                    <!-- Rows marked as deleted (flg D) stay in the model but are
+                                    <!-- Rows marked as deleted (Flg D) stay in the model but are
                                     hidden. -->
                                     <ColumnListItem visible="{= ${localJson>Flg} !== 'D' }">
                                         <cells>

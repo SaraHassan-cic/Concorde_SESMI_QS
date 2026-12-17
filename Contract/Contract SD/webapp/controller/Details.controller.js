@@ -13,7 +13,9 @@ sap.ui.define([
                 this.getView().setModel(new JSONModel({
                     busy: false,
                     mode: "display",
-                    editable: false
+                    editable: false,
+                   
+
                 }), "localJson");
 
                 this.getOwnerComponent().getRouter().getRoute("RouteDetails").attachPatternMatched(this._onRouteMatched, this);
@@ -96,8 +98,8 @@ sap.ui.define([
                 Data.originalcontractvalue = oData.OriginalContractValue;
 
                 // navigations
-                Data.ContHeaderToDWPSet = oData.ContHeaderToDWPNav.results || [];
-                Data.ContHeaderToDWPRDIVSet = oData.ContHeaderToDWPRDIVNav.results || [];
+                Data.ContHeaderToDWPSet = oData.ContHeaderToDWPNav?.results || [];
+                Data.ContHeaderToDWPRDIVSet = oData.ContHeaderToDWPRDIVNav?.results || [];
                 Data.ContHeaderToVariationSet = oData.ContHeaderToVariationNav.results || [];
                 Data.ContHeaderToDeductionSet = oData.ContHeaderToDeductionNav.results || [];
                 Data.ContHeaderToSocialInsuranceSet = oData.ContHeaderToSocialInsuranceNav.results || [];

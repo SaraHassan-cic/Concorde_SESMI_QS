@@ -190,7 +190,7 @@ sap.ui.define([
                     wfstatus: "",
                     changeamount: "0.00",
                     omissionvalues: "0.00",
-                    flg: "A",
+                    Flg: "A",
                 };
 
             } else if (sTarget === 'ADDENDUM') {
@@ -227,7 +227,7 @@ sap.ui.define([
                     wfstatus: "",
                     changeamount: "0.00",
                     omissionvalues: "0.00",
-                    flg: "A",
+                    Flg: "A",
                 };
             }
 
@@ -272,7 +272,7 @@ sap.ui.define([
 
         },
 
-        ////////////////DownPayment///////////////
+        ////////////////    DownPayment             ///////////////
         //1) Open DownPayment Dialoge
         onOpenDownPayment: function (oEvent) {
             var oController = this,
@@ -352,7 +352,7 @@ sap.ui.define([
         onAddDownPayment: function (oEvent) {
             var oController = this,
                 sTarget = oEvent.getSource().data("target"),
-                ContHeaderToDWPSet = oController.getView().getModel("localJson").getProperty("/ContHeaderToDWPSet");
+                ContHeaderToDWPSet = oController.getView().getModel("localJson").getProperty("/ContHeaderToDWPSet") || [];;
 
             var dataModel = this.getView().getModel("localJson"),
                 newObject = {},
@@ -377,17 +377,17 @@ sap.ui.define([
             }
 
             newObject = {
-                contractno: "",
-                category: this.byId("idSelectDPType").getSelectedKey(),
-                categorydesc: this.byId("idSelectDPType").getSelectedItem().getText(),
-                perc: '0.00',
-                flg: "A",
-                status: 'CREATED',
-                totalamount: oController.totalamount,
-                amount: this.byId("idInputAmount").getValue(),
-                maxperc: this.byId("idInputPercentage").getValue(),
-                dpdate: this.byId("idInputDate").getDateValue(),
-                variation: '',
+                ContractNo: "",
+                Category: this.byId("idSelectDPType").getSelectedKey(),
+                CategoryDesc: this.byId("idSelectDPType").getSelectedItem().getText(),
+                Perc: '0.00',
+                Flg: "A",
+                Status: 'CREATED',
+                TotalAmount: oController.TotalAmount,
+                Amount: this.byId("idInputAmount").getValue(),
+                MaxPerc: this.byId("idInputPercentage").getValue(),
+                DpDate: this.byId("idInputDate").getDateValue(),
+                Variation: "0.0",
             };
 
             ContHeaderToDWPSet.push(newObject);
@@ -421,8 +421,7 @@ sap.ui.define([
                 oController.getView().addDependent(oController._selectDPRCreateDialog);
             }
             oController._selectDPRCreateDialog.open();
-            //  dataModel.setProperty(sPath, sObject);
-            //  dataModel.refresh();
+           
 
         },
         onChangeDPType: function (oEvent) {
@@ -460,7 +459,7 @@ sap.ui.define([
                 canContinue = true,
                 percentage, newObject = {},
                 oModel = this.getView().getModel("localJson"),
-                ContHeaderToDWPRDIVSet = this.getView().getModel("localJson").getProperty("/ContHeaderToDWPRDIVSet");
+                ContHeaderToDWPRDIVSet = this.getView().getModel("localJson").getProperty("/ContHeaderToDWPRDIVSet") || [];
 
             var inputs = [
                 this.getView().byId("idCreateAmountText"),
@@ -491,15 +490,17 @@ sap.ui.define([
             } else if (oController.downPaymentObject.Category == "VAR") {
 
             }
+
+            var oDP = oController.downPaymentObject;
             newObject = {
-                contractno: "",
-                category: oController.downPaymentObject.category,
-                categorydesc: oController.downPaymentObject.categorydesc,
-                perc: this.getView().byId("idCreatePercText").getValue(),
-                flg: "A",
-                status: 'CREATED',
-                duedate: this.getView().byId("idCreateDueOnText").getDateValue(),
-                amount: this.getView().byId("idCreateAmountText").getValue(),
+                ContractNo: oDP.ContractNo || "",
+                Variation: "",
+                Category: oDP.Category,
+                CategoryDesc: oDP.CategoryDesc,
+                Perc: this.byId("idCreatePercText").getValue(),
+                Amount: this.byId("idCreateAmountText").getValue(),
+                DueDate: this.byId("idCreateDueOnText").getDateValue(),
+                Status: "CREATED"
 
             };
             ContHeaderToDWPRDIVSet.push(newObject);
@@ -538,13 +539,13 @@ sap.ui.define([
                     text: i18nBundle.getText("Delete"),
                     type: "Emphasized",
                     press: function () {
-                        if (sObject.flg == "A") {
+                        if (sObject.Flg == "A") {
 
                             aItems.splice(sIndex, 1);
                             dataModel.setProperty(itemsPath, aItems);
                             dataModel.refresh();
                         } else {
-                            sObject.flg = "D";
+                            sObject.Flg = "D";
                             //   aItems.splice(sIndex, 1);
                             dataModel.setProperty(itemsPath, aItems);
 
@@ -579,7 +580,7 @@ sap.ui.define([
                 oController.byId("idCreatePercText").setValue("");
             } else {
                 var Amount = parseFloat(
-                    (parseFloat(Perc) * oController.downPaymentObject.totalamount) / 100
+                    (parseFloat(Perc) * oController.downPaymentObject.TotalAmount) / 100
                 );
 
                 oController.byId("idCreatePercText").setValueState("None");
@@ -593,12 +594,12 @@ sap.ui.define([
         onCalculatePercent: function (oEvent) {
             var oController = this;
             var Amount = oController.getView().byId("idCreateAmountText").getValue();
-            if (parseFloat(Amount) > parseFloat(oController.downPaymentObject.totalamount) || parseFloat(Amount) <= 0) {
+            if (parseFloat(Amount) > parseFloat(oController.downPaymentObject.TotalAmount) || parseFloat(Amount) <= 0) {
                 sap.m.MessageToast.show(oController.getView().getModel("i18n").getResourceBundle().getText("InvalidAmount"));
                 oController.getView().byId("idCreateAmountText").setValueState("Error");
 
             } else {
-                var perc = parseFloat(Amount / oController.downPaymentObject.totalamount) * 100;
+                var perc = parseFloat(Amount / oController.downPaymentObject.TotalAmount) * 100;
                 oController.getView().byId("idCreateAmountText").setValueState("None");
                 oController.getView().byId("idCreatePercText").setValueState("None");
                 oController.getView().byId("idCreatePercText").setValue(perc.toFixed(5));
@@ -627,7 +628,7 @@ sap.ui.define([
                 notetext: sNoteText,
                 // createdOn: new Date(),
                 itemno: 0,
-                flg: "A",
+                Flg: "A",
             });
 
             oModel.setProperty("/ContHeaderToNoteSet", aNotes);
@@ -641,7 +642,7 @@ sap.ui.define([
             var iIndex = parseInt(sPath.substring(sPath.lastIndexOf("/") + 1), 10);
             var sArrayPath = sPath.substring(0, sPath.lastIndexOf("/"));
 
-            if (sObject.flg == "A") {
+            if (sObject.Flg == "A") {
                 var aItems = dataModel.getProperty(sArrayPath);
                 aItems.splice(iIndex, 1);
 
@@ -715,7 +716,7 @@ sap.ui.define([
                             attachmentextension: fileType,
                             attachmentvfilename: filename,
                             attachmentdocno: oController.getView().getModel("localJson").getProperty("/contractno"),
-                            flg: 'A'
+                            Flg: 'A'
 
                         };
                         oFileUploader.data("details", JSON.stringify(attachment));
@@ -913,7 +914,7 @@ sap.ui.define([
                     maxperc: "",
                     createdon: "",
                     status: "",
-                    flg: "A",
+                    Flg: "A",
 
                 };
             } else if (itemsPath === '/ContHeaderToDeductionSet') {
@@ -930,7 +931,7 @@ sap.ui.define([
                     calculationtype: "",
                     perc: "0.00",
                     amount: "0.00",
-                    flg: 'A'
+                    Flg: 'A'
                 };
             } else if (itemsPath === '/ContHeaderToAdvancePaymentSet') {
                 newObject = {
@@ -939,7 +940,7 @@ sap.ui.define([
                     amount: "",
                     perc: "",
                     currency: "",
-                    flg: 'A'
+                    Flg: 'A'
                 };
             } else if (itemsPath === '/ContHeaderToPaymentScheduleSet') {
                 newObject = {
@@ -948,7 +949,7 @@ sap.ui.define([
                     amount: "",
                     perc: "",
                     currency: "",
-                    flg: 'A'
+                    Flg: 'A'
                 };
             } else if (itemsPath === '/ContHeaderToSocialInsuranceSet') {
                 newObject = {
