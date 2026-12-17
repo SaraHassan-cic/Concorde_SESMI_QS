@@ -27,10 +27,17 @@ sap.ui.define(
           new JSONModel({
             busy: false,
             exporting: false,
-            contractCount: 0,
-            quotationCount: 0,
+
+            // Contract Filters
             filters: this._getDefaultFilters(),
-            quotationNumber: ""
+
+            // Quotation
+            quotationNumber: "",
+            quotationCount: 0,
+            ContQuotationSet: [],
+            quotationLoaded: false,
+            quotationBusy: false,
+            quotationFilters: this._getQuotationFilters()
           }),
           "localJson"
         );
@@ -50,6 +57,17 @@ sap.ui.define(
           status: ""
         };
 
+      },
+      _getQuotationFilters() {
+        return {
+          quotationId: "",
+          customerId: "",
+          customerReference: "",
+          salesOrganization: "",
+          distributionChannel: "",
+          division: "",
+          CreatedAt: ""
+        }
       },
 
 
@@ -96,30 +114,30 @@ sap.ui.define(
 
         if (sSalesOrganization) {
           aFilters.push(
-            new Filter("SalesOrganization", FilterOperator.EQ, sSalesOrganization)
+            new Filter("SalesOrganization", FilterOperator.Contains, sSalesOrganization)
           );
         }
 
         if (sDistributionChannel) {
           aFilters.push(
-            new Filter("DistributionChannel", FilterOperator.EQ, sDistributionChannel)
+            new Filter("DistributionChannel", FilterOperator.Contains, sDistributionChannel)
           );
         }
 
         if (sDivision) {
           aFilters.push(
-            new Filter("Division", FilterOperator.EQ, sDivision)
+            new Filter("Division", FilterOperator.Contains, sDivision)
           );
         }
         if (oCreatedFrom) {
           aFilters.push(
-            new Filter("CreatedOn", FilterOperator.GE, oCreatedFrom)
+            new Filter("CreatedAt", FilterOperator.GE, oCreatedFrom)
           );
         }
 
         if (oCreatedTo) {
           aFilters.push(
-            new Filter("CreatedOn", FilterOperator.LE, oCreatedTo)
+            new Filter("CreatedAt", FilterOperator.LE, oCreatedTo)
           );
         }
         if (sStatus) {
@@ -277,6 +295,75 @@ sap.ui.define(
           .setProperty("/quotationCount", oEvent.getParameter("total"));
       },
 
+    //search quotations by the filter values in the reference quotation dialog
+     onSearchQuotations: function () {
+    var aFilters = [];
+    var oLocalModel = this.getView().getModel("localJson");
+    var sQuotationId = this.byId("quotationFilterIdInput").getValue();
+    var sCustomerId = this.byId("quotationFilterCustomerInput").getValue();
+    var sCustomerReference = this.byId("quotationFilterCustomerReferenceInput").getValue();
+    var sSalesOrganization = this.byId("quotationFilterSalesOrganizationInput").getValue();
+    var sDistributionChannel = this.byId("quotationFilterDistributionChannelInput").getValue();
+    var sDivision = this.byId("quotationFilterDivisionInput").getValue();
+    var sCreatedOn = this.byId("quotationFilterCreatedOnInput").getValue();
+
+    if (sQuotationId) {
+        aFilters.push(
+            new Filter("SalesQuotation", FilterOperator.Contains, sQuotationId)
+        );
+    }
+
+    if (sCustomerId) {
+        aFilters.push(
+            new Filter("Kunnr", FilterOperator.Contains, sCustomerId)
+        );
+    }
+
+    if (sCustomerReference) {
+        aFilters.push(
+            new Filter("CustomerRef", FilterOperator.Contains, sCustomerReference)
+        );
+    }
+
+    if (sSalesOrganization) {
+        aFilters.push(
+            new Filter("SalesOrganization", FilterOperator.Contains, sSalesOrganization)
+        );
+    }
+
+    if (sDistributionChannel) {
+        aFilters.push(
+            new Filter("DistributionChannel", FilterOperator.Contains, sDistributionChannel)
+        );
+    }
+
+    if (sDivision) {
+        aFilters.push(
+            new Filter("OrganizationDivision", FilterOperator.Contains, sDivision)
+        );
+    }
+
+    if (sCreatedOn) {
+        aFilters.push(
+            new Filter("CreatedAt", FilterOperator.Contains, sCreatedOn)
+        );
+    }
+
+    var oBinding = this.byId("referenceQuotationTable").getBinding("items");
+        if (oBinding) {
+          oBinding.filter(aFilters, FilterType.Application);
+        }
+},
+  //clear the quotation filters in the reference quotation dialog
+    onClearQuotationFilters() {
+        this.getView()
+          .getModel("localJson")
+          .setProperty("/quotationFilters", this._getQuotationFilters());
+
+        this.byId("referenceQuotationTable")
+          .getBinding("items")
+          .filter([], FilterType.Application);
+      },
       //select the Quotation number when click confirm
 
       async onConfirmReferenceQuotation() {

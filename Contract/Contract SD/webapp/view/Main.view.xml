@@ -257,6 +257,8 @@
                         items="{/ContHeaderSet}"
                         alternateRowColors="true"
                         updateFinished=".onContractsUpdateFinished"
+                        growing="true"
+                        growingScrollToLoad="true"
                     >
                         <headerToolbar>
                             <OverflowToolbar id="contractsToolbar">
@@ -375,7 +377,7 @@
                                     />
                                     <Text
                                         id="createdByCell"
-                                        text="{contracts>createdBy}"
+                                        text="{createdBy}"
                                     />
                                     <Text
                                         id="createdOnCell"

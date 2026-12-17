@@ -13,7 +13,6 @@
         verticalScrolling="false"
         class="sapUiContentPadding"
     >
-        <!-- Filters and record count stay fixed; only the table scrolls. -->
         <VBox
             height="100%"
             class="quotationDialogContent"
@@ -43,7 +42,7 @@
                             <fb:control>
                                 <Input
                                     id="quotationFilterIdInput"
-                                    value="{view>/quotationFilters/quotationId}"
+                                    value="{localJson>/quotationFilters/quotationId}"
                                     placeholder="{i18n>quotationFilterPlaceholder}"
                                 />
                             </fb:control>
@@ -58,10 +57,10 @@
                             <fb:control>
                                 <Input
                                     id="quotationFilterCustomerInput"
-                                    value="{view>/quotationFilters/customerId}"
+                                    value="{localJson>/quotationFilters/customerId}"
                                     placeholder="{i18n>quotationFilterPlaceholder}"
                                     showValueHelp="true"
-                                    valueHelpRequest=".onQuotationFilterValueHelp"
+                                    valueHelpRequest=".onValueHelpPress"
                                 />
                             </fb:control>
                         </fb:FilterGroupItem>
@@ -75,7 +74,7 @@
                             <fb:control>
                                 <Input
                                     id="quotationFilterCustomerReferenceInput"
-                                    value="{view>/quotationFilters/customerReference}"
+                                    value="{localJson>/quotationFilters/customerReference}"
                                     placeholder="{i18n>quotationFilterPlaceholder}"
                                 />
                             </fb:control>
@@ -90,10 +89,10 @@
                             <fb:control>
                                 <Input
                                     id="quotationFilterSalesOrganizationInput"
-                                    value="{view>/quotationFilters/salesOrganization}"
+                                    value="{localJson>/quotationFilters/salesOrganization}"
                                     placeholder="{i18n>quotationFilterPlaceholder}"
                                     showValueHelp="true"
-                                    valueHelpRequest=".onQuotationFilterValueHelp"
+                                    valueHelpRequest=".onValueHelpPress"
                                 />
                             </fb:control>
                         </fb:FilterGroupItem>
@@ -107,10 +106,10 @@
                             <fb:control>
                                 <Input
                                     id="quotationFilterDistributionChannelInput"
-                                    value="{view>/quotationFilters/distributionChannel}"
+                                    value="{localJson>/quotationFilters/distributionChannel}"
                                     placeholder="{i18n>quotationFilterPlaceholder}"
                                     showValueHelp="true"
-                                    valueHelpRequest=".onQuotationFilterValueHelp"
+                                    valueHelpRequest=".onValueHelpPress"
                                 />
                             </fb:control>
                         </fb:FilterGroupItem>
@@ -124,10 +123,10 @@
                             <fb:control>
                                 <Input
                                     id="quotationFilterDivisionInput"
-                                    value="{view>/quotationFilters/division}"
+                                    value="{localJson>/quotationFilters/division}"
                                     placeholder="{i18n>quotationFilterPlaceholder}"
                                     showValueHelp="true"
-                                    valueHelpRequest=".onQuotationFilterValueHelp"
+                                    valueHelpRequest=".onValueHelpPress"
                                 />
                             </fb:control>
                         </fb:FilterGroupItem>
@@ -141,7 +140,7 @@
                             <fb:control>
                                 <DatePicker
                                     id="quotationFilterCreatedOnInput"
-                                    value="{view>/quotationFilters/CreatedAt}"
+                                    value="{localJson>/quotationFilters/CreatedAt}"
                                     valueFormat="yyyy-MM-dd"
                                     displayFormat="dd-MM-yyyy"
                                     placeholder="e.g. 31-12-2026"
@@ -183,9 +182,10 @@
                     mode="SingleSelectLeft"
                     includeItemInSelection="true"
                     autoPopinMode="true"
-                    growing="true" growingThreshold="100"
                     noDataText="{i18n>quotationNoData}"
                     items="{/ContQuotationSet}"
+                    growing="true"
+                    growingScrollToLoad="true"
                     updateFinished=".onQuotationsUpdateFinished"
                 >
                     <columns>
@@ -230,17 +230,11 @@
 
                                 <Text text="{Kunnr}" />
 
-                                <Text
-                                    text="{CustomerRef}"
-                                />
+                                <Text text="{CustomerRef}" />
 
-                                <Text
-                                    text="{SalesOrganization}"
-                                />
+                                <Text text="{SalesOrganization}" />
 
-                                <Text
-                                    text="{DistributionChannel}"
-                                />
+                                <Text text="{DistributionChannel}" />
 
                                 <Text text="{OrganizationDivision}" />
 
