@@ -285,10 +285,10 @@
                                         <Column>
                                             <Text text="{i18n>Status}" />
                                         </Column>
-                                        <Column>
+                                        <Column hAlign="End">
                                             <Text text="{i18n>Action}" />
                                         </Column>
-                                        <Column>
+                                        <Column hAlign="End">
                                             <Text text="{i18n>Action}" />
                                         </Column>
                                     </columns>
@@ -403,7 +403,7 @@
                                                 text="{i18n>DownPaymentRequestStatus}"
                                             />
                                         </Column>
-                                        <Column>
+                                        <Column hAlign="End">
                                             <Text
                                                 text="{i18n>Action}"
                                             />
@@ -702,7 +702,7 @@
                                     <Column>
                                         <Text text="Amount" />
                                     </Column>
-                                    <Column>
+                                    <Column hAlign="End">
                                         <Text text="Action" />
                                     </Column>
                                 </columns>
@@ -819,7 +819,7 @@
                                     <Column>
                                         <Text text="Percentage" />
                                     </Column>
-                                    <Column>
+                                    <Column hAlign="End">
                                         <Text text="Action" />
                                     </Column>
                                 </columns>
@@ -915,7 +915,7 @@
                                     <Column>
                                         <Text text="%" />
                                     </Column>
-                                    <Column>
+                                    <Column hAlign="End">
                                         <Text text="Action" />
                                     </Column>
                                 </columns>
@@ -1018,7 +1018,7 @@
                                     <Column>
                                         <Text text="Amount" />
                                     </Column>
-                                    <Column>
+                                    <Column hAlign="End">
                                         <Text text="Action" />
                                     </Column>
                                 </columns>

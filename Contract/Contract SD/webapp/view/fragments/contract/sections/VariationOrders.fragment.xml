@@ -72,7 +72,7 @@
                                         <Text text="{i18n>Approve}" />
                                     </Column>
 
-                                    <Column>
+                                    <Column hAlign="End">
                                         <Text text="{i18n>Actions}" />
                                     </Column>
                                 </columns>
@@ -113,16 +113,7 @@
                                                 class="sdcmInput"
                                                 enabled="false"
                                             />
-                                            <Input
-                                                value="{localJson>omissionvalues}"
-                                                class="sdcmInput"
-                                                enabled="false"
-                                            />
-                                            <Input
-                                                value="{localJson>changeamount}"
-                                                class="sdcmInput"
-                                                enabled="false"
-                                            />
+
                                             <Input
                                                 value="{localJson>status}"
                                                 class="sdcmInput"
