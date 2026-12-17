@@ -14,7 +14,7 @@ sap.ui.define([
                     busy: false,
                     mode: "display",
                     editable: false,
-                   
+
 
                 }), "localJson");
 

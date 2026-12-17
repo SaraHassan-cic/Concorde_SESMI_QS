@@ -79,18 +79,18 @@
                                 </columns>
                                 <items>
                                     <ColumnListItem
-                                        visible="{= ${localJson>Flg} !== 'D' &amp;&amp; (${localJson>userorder} ? ${localJson>ordertype} === 'A' : false) }"
+                                        visible="{= ${localJson>VirtualFlg} !== 'D' &amp;&amp; (${localJson>UserOrder} ? ${localJson>OrderType} === 'A' : false) }"
                                     >
                                         <cells>
                                             <Input
-                                                value="{localJson>userorder}"
+                                                value="{localJson>UserOrder}"
                                                 class="sdcmInput"
                                                 enabled="false"
                                             />
 
                                             <DatePicker
                                                 enabled="{= ${localJson>/editable} === true }"
-                                                value="{localJson>orderdate}"
+                                                value="{localJson>OrderDate}"
                                                 displayFormat="dd-MM-yyyy"
                                                 valueFormat="yyyy-MM-dd"
                                             />
@@ -111,13 +111,13 @@
                                                 </items>
                                             </MultiComboBox>
                                             <Input
-                                                value="{localJson>addvalues}"
+                                                value="{localJson>ChangeAmount}"
                                                 class="sdcmInput"
                                                 enabled="false"
                                             />
 
                                             <Input
-                                                value="{localJson>status}"
+                                                value="{localJson>Status}"
                                                 class="sdcmInput"
                                                 enabled="false"
                                             />

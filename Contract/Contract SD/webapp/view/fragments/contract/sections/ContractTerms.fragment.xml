@@ -299,7 +299,7 @@
                                                     text="{localJson>CategoryDesc}"
                                                 />
                                                 <Text
-                                                    text="{localJson>variationname}"
+                                                    text="{localJson>Variation}"
                                                 />
                                                 <Input
                                                     enabled="{= ${localJson>/editable} === true }"
@@ -309,7 +309,7 @@
                                                 />
                                                 <Input
                                                     enabled="{= ${localJson>/editable} === true }"
-                                                    value="{localJson>MaxPerc}"
+                                                    value="{localJson>Perc}"
                                                     placeholder="{i18n>DPPercent}"
                                                     type="Number"
                                                     change="onChangePercentage"
@@ -318,7 +318,7 @@
                                                 <DatePicker
                                                     enabled="{= ${localJson>/editable} === true }"
                                                     displayFormat="yyyy-MM-dd"
-                                                    placeholder="{i18n>Date}"
+                                                    placeholder="{i18n>DpDate}"
                                                     valueFormat="yyyy-MM-dd"
                                                     value="{path:'localJson>DpDate',type:'sap.ui.model.type.Date', formatOptions:{pattern :'dd-MM-yyyy' }}"
                                                 />
