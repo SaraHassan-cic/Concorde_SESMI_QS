@@ -69,7 +69,7 @@
                                         <Text text="{i18n>Status}" />
                                     </Column>
 
-                                    <Column>
+                                    <Column hAlign="End">
                                         <Text text="{i18n>Approve}" />
                                     </Column>
 
@@ -79,7 +79,7 @@
                                 </columns>
                                 <items>
                                     <ColumnListItem
-                                        visible="{= ${localJson>VirtualFlg} !== 'D' &amp;&amp; (${localJson>UserOrder} ? ${localJson>OrderType} === 'A' : false) }"
+                                        visible="{= ${localJson>Flg} !== 'D' &amp;&amp; (${localJson>UserOrder} ? ${localJson>OrderType} === 'A' : false) }"
                                     >
                                         <cells>
                                             <Input

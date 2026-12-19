@@ -221,7 +221,7 @@ sap.ui.define(
                             // monthno: "01",
                             Status: "Created",
                             // wfstatus: "",
-                            VirtualFlg: "A",
+                            Flg: "A",
                         };
                     } else if (sTarget === "ADDENDUM") {
                         var bHasCreatedAddendum = aItems.some(function (oItem) {
@@ -256,7 +256,7 @@ sap.ui.define(
                             // monthno: "01",
                             Status: "Created",
                             // wfstatus: "",
-                            VirtualFlg: "A",
+                            Flg: "A",
                         };
                     }
 

@@ -56,14 +56,12 @@
                                     items="{localJson>/ContHeaderToNoteSet}"
                                     noDataText="No notes added yet."
                                     showNoData="true"
-                                    class="sapUiSmallMarginTop"
-                                >
+                                    class="sapUiSmallMarginTop">
                                     <CustomListItem>
                                         <HBox
                                             class="sapUiSmallMargin"
                                             justifyContent="SpaceBetween"
-                                            alignItems="Center"
-                                        >
+                                            alignItems="Center">
                                             <VBox>
                                                 <Text
                                                     text="{
@@ -74,13 +72,10 @@
                                                                 pattern: 'dd.MM.yyyy HH:mm'
                                                             }
                                                         }"
-                                                    class="sapUiTinyMarginTop"
-                                                />
+                                                    class="sapUiTinyMarginTop" />
 
-                                                <Text
-                                                    text="{localJson>notetext}"
-                                                    class="sapUiTinyMarginTop"
-                                                />
+                                                <Text text="{localJson>notetext}"
+                                                    class="sapUiTinyMarginTop" />
                                             </VBox>
 
                                             <Button

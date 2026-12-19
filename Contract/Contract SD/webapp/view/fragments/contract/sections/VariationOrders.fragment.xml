@@ -45,8 +45,8 @@
                                 id="VariationOrderTable"
                                 noDataText="{i18n>VariationOrderData}"
                                 autoPopinMode="true"
-                                items="{localJson>/ContHeaderToVariationSet}"
-                            >
+                                items="{localJson>/ContHeaderToVariationSet}">
+
                                 <columns>
                                     <Column>
                                         <Text text="{i18n>VariationOrder}" />
@@ -68,7 +68,7 @@
                                         <Text text="{i18n>Status}" />
                                     </Column>
 
-                                    <Column>
+                                    <Column hAlign="End">
                                         <Text text="{i18n>Approve}" />
                                     </Column>
 
@@ -76,10 +76,10 @@
                                         <Text text="{i18n>Actions}" />
                                     </Column>
                                 </columns>
+
                                 <items>
                                     <ColumnListItem
-                                        visible="{= ${localJson>VirtualFlg} !== 'D' &amp;&amp; (${localJson>UserOrder} ? ${localJson>OrderType} === 'V' : false) }"
-                                    >
+                                        visible="{= ${localJson>Flg} !== 'D' &amp;&amp; (${localJson>UserOrder} ? ${localJson>OrderType} === 'V' : false) }">
                                         <cells>
                                             <Input
                                                 value="{localJson>UserOrder}"
@@ -93,7 +93,6 @@
                                                 displayFormat="dd-MM-yyyy"
                                                 valueFormat="yyyy-MM-dd"
                                             />
-
 
                                             <MultiComboBox
                                                 enabled="{= ${localJson>/editable} === true }"
@@ -132,8 +131,8 @@
                                                 press="onDeleteItem"
                                                 enabled="{= ${localJson>/editable} === true }"
                                             />
-                                            <!-- </HBox> -->
                                         </cells>
+
                                     </ColumnListItem>
                                 </items>
                             </Table>
