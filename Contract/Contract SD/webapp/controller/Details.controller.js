@@ -92,8 +92,8 @@ sap.ui.define([
                 Data.signOffDate = formatDate(oData.SignOffDate);
                 Data.validFrom = formatDate(oData.ValidFrom);
                 Data.validTo = formatDate(oData.ValidTo);
-                Data.lastChangedBy = oData.LastChangedBy;
-                Data.lastChangedOn = formatDate(oData.LastChangedOn);
+                Data.ChangedBy = oData.ChangedBy;
+                Data.ChangedOn = formatDate(oData.ChangedOn);
                 Data.paymenttermscode = oData.PaymentTermsCode;
                 Data.originalcontractvalue = oData.OriginalContractValue;
 
