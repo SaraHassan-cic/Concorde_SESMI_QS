@@ -84,13 +84,13 @@
 
         <Label text="{i18n>headerLastChangedBy}" />
         <Input
-            value="{localJson>/lastChangedBy}"
+            value="{localJson>/ChangedBy}"
             editable="false"
         />
 
         <Label text="{i18n>headerLastChangedOn}" />
         <DatePicker
-            value="{localJson>/lastChangedOn}"
+            value="{localJson>/ChangedOn}"
             valueFormat="yyyy-MM-dd"
             displayFormat="dd-MM-yyyy"
             editable="false"
