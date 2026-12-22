@@ -1,0 +1,51 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Dialog
+        id="historyDialog"
+        title="BOQ Item History"
+        contentWidth="800px"
+        contentHeight="500px"
+        resizable="true"
+        draggable="true">
+
+        <content>
+            <Table
+                id="historyTable"
+                items="{history>/HistorySet}">
+
+                <columns>
+                    <Column>
+                        <Label text="Date" />
+                    </Column>
+                    <Column>
+                        <Label text="QS Quantity" />
+                    </Column>
+                    <Column>
+                        <Label text="Changed By" />
+                    </Column>
+                </columns>
+
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <Text text="{history>ChangedOn}" />
+                            <Text text="{history>QsQuantity}" />
+                            <Text text="{history>ChangedBy}" />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+
+            </Table>
+        </content>
+
+        <endButton>
+            <Button
+                text="{i18n>Close}"
+                press=".onCloseHistory" />
+        </endButton>
+
+    </Dialog>
+
+</core:FragmentDefinition>

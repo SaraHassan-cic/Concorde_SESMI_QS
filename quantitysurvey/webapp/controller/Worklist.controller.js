@@ -112,21 +112,6 @@ sap.ui.define([
                 oBinding.filter([]);
             }
         },
-
-        // _getValueHelpDialog: function () {
-        //     if (!this._pValueHelp) {
-        //         this._pValueHelp = Fragment.load({
-        //             id: this.getView().getId(),
-        //             name: "cic.org.quantitysurvey.view.Fragments.ValueHelp",
-        //             controller: this
-        //         }).then(function (oDialog) {
-        //             oDialog.setModel(new JSONModel({ title: "", ValueHelpSet: [] }), "vhDialog");
-        //             this.getView().addDependent(oDialog);
-        //             return oDialog;
-        //         }.bind(this));
-        //     }
-        //     return this._pValueHelp;
-        // }
         _getValueHelpDialog: function () {
             if (!this._pValueHelp) {
                 this._pValueHelp = Fragment.load({

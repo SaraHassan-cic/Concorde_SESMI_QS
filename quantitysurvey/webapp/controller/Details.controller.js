@@ -24,22 +24,47 @@ sap.ui.define([
         },
 
         onEdit: function () {
-            // snapshot so Cancel can restore what was typed
+            var oQsModel = this.getView().getModel("qsData");
             var aItems = this.getView().getModel("qsData").getProperty("/BoqItemSet");
             this._aBoqBackup = JSON.parse(JSON.stringify(aItems));
             this.getView().getModel("details").setProperty("/isEditable", true);
         },
         onCancelEdit: function () {
-            this.getView().getModel("qsData").setProperty("/BoqItemSet", this._aBoqBackup);
+            if (this._aBoqBackup) {
+                this.getView().getModel("qsData")
+                    .setProperty("/BoqItemSet", this._aBoqBackup);
+                this._aBoqBackup = null;
+            }
             this.getView().getModel("details").setProperty("/isEditable", false);
         },
+        onToggleHeader: function (oEvent) {
+            var oGrid = this.byId("headerGrid");
+            var bShow = !oGrid.getVisible();
+            var oBundle = this.getView().getModel("i18n").getResourceBundle();
 
-        onCollapseAll: function () {
-            this.byId("boqTree").collapseAll();
+            oGrid.setVisible(bShow);
+            oEvent.getSource()
+                .setText(oBundle.getText(bShow ? "HideFilterBar" : "ShowFilterBar"))
+                .setIcon(bShow ? "sap-icon://slim-arrow-up" : "sap-icon://slim-arrow-down");
         },
-
-        onExpandAll: function () {
-            this.byId("boqTree").expandToLevel(10);   // deeper than the tree, so everything opens
-        }
+        onHistoryPress: async function (oEvent) {
+            // Get selected BOQ item
+            var oContext = oEvent.getSource()
+                .getBindingContext("qsData");
+            var oItem = oContext.getObject();
+            // Load fragment only once
+            if (!this._oHistoryDialog) {
+                this._oHistoryDialog = await this.loadFragment({
+                    name: "cic.org.quantitysurvey.view.Fragments.History"
+                });
+            }
+            // Open dialog
+            this._oHistoryDialog.open();
+            // Later: load history for oItem
+            console.log(oItem);
+        },
+        onCloseHistory: function () {
+            this._oHistoryDialog.close();
+        },
     });
 });

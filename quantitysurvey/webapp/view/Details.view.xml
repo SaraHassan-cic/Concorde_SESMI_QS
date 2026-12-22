@@ -1,173 +1,192 @@
 <mvc:View controllerName="cic.org.quantitysurvey.controller.Details"
-    xmlns:mvc="sap.ui.core.mvc"
-    xmlns="sap.m"
-    xmlns:f="sap.f"
-    xmlns:l="sap.ui.layout"
+    xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m"
     xmlns:fb="sap.ui.comp.filterbar"
+    xmlns:form="sap.ui.layout.form"
+    xmlns:l="sap.ui.layout"
     xmlns:core="sap.ui.core"
     xmlns:ui="sap.ui.table"
-    displayBlock="true"
-    height="100%">
+    displayBlock="true">
+    <Page title="{i18n>QsAppTitle}" showNavButton="true" navButtonPress=".onNavBack">
 
-    <f:DynamicPage id="detailsPage"
-        fitContent="true"
-        showFooter="true"
-        toggleHeaderOnTitleClick="false">
+        <Panel class="sapUiSmallMargin" width="auto">
+            <headerToolbar>
+                <OverflowToolbar>
+                    <Title text="{i18n>QsDetails}" />
+                    <ToolbarSpacer />
+                    <Button type="Transparent" icon="sap-icon://slim-arrow-up"
+                        text="{i18n>HideFilterBar}" press=".onToggleHeader" />
+                </OverflowToolbar>
+            </headerToolbar>
 
-        <f:title>
-            <f:DynamicPageTitle>
-                <f:heading>
-                    <HBox alignItems="Center">
-                        <Button icon="sap-icon://nav-back" type="Transparent"
-                            tooltip="{i18n>Back}" press=".onNavBack"
-                            class="sapUiTinyMarginEnd" />
-                        <Title id="pageTitle" text="{details>/poNumber}" level="H2" />
-                    </HBox>
-                </f:heading>
-            </f:DynamicPageTitle>
-        </f:title>
+            <l:Grid id="headerGrid" defaultSpan="XL2 L2 M4 S12" hSpacing="1" vSpacing="1">
+                <VBox>
+                    <Label text="{i18n>ContractNo}" showColon="true" />
+                    <Input value="{details>/poNumber}" editable="false" />
+                </VBox>
+                <VBox>
+                    <Label text="{i18n>Customer}" showColon="true" />
+                    <Input value="{qsData>/header/customer}" editable="false" />
+                </VBox>
+                <VBox>
+                    <Label text="{i18n>ContractType}" showColon="true" />
+                    <Input value="{qsData>/header/contractType}" editable="false" />
+                </VBox>
+                <VBox>
+                    <Label text="{i18n>ContractDescription}" showColon="true" />
+                    <Input value="{qsData>/header/description}" editable="false" />
+                </VBox>
+                <VBox>
+                    <Label text="{i18n>Project}" showColon="true" />
+                    <Input value="{qsData>/header/project}" editable="false" />
+                </VBox>
+                <VBox>
+                    <Label text="{i18n>SalesOrg}" showColon="true" />
+                    <Input value="{qsData>/header/salesOrg}" editable="false" />
+                </VBox>
+                <VBox>
+                    <Label text="{i18n>DistributionChannel}" showColon="true" />
+                    <Input value="{qsData>/header/distributionChannel}" editable="false" />
+                </VBox>
+                <VBox>
+                    <Label text="{i18n>Division}" showColon="true" />
+                    <Input value="{qsData>/header/division}" editable="false" />
+                </VBox>
+                <VBox>
+                    <Label text="{i18n>Currency}" showColon="true" />
+                    <Input value="{qsData>/header/currency}" editable="false" />
+                </VBox>
+                <VBox>
+                    <Label text="{i18n>ChangedByHeader}" showColon="true" />
+                    <Input value="{qsData>/header/changedBy}" editable="false" />
+                </VBox>
+                <VBox>
+                    <Label text="{i18n>ChangedOn}" showColon="true" />
+                    <Input
+                        value="{ path: 'qsData>/header/changedOn', type: 'sap.ui.model.type.Date', formatOptions: { source: { pattern: 'yyyy-MM-dd' }, pattern: 'dd-MM-yyyy' } }"
+                        editable="false" />
+                </VBox>
+            </l:Grid>
+        </Panel>
 
-        <f:header>
-            <f:DynamicPageHeader pinnable="false">
-                <l:Grid defaultSpan="XL2 L3 M6 S12" hSpacing="1" vSpacing="0">
-                    <ObjectAttribute title="{i18n>Customer}" text="{qsData>/header/customer}" />
-                    <ObjectAttribute title="{i18n>ContractType}"
-                        text="{qsData>/header/contractType}" />
-                    <ObjectAttribute title="{i18n>ContractDescription}"
-                        text="{qsData>/header/description}" />
-                    <ObjectAttribute title="{i18n>Project}" text="{qsData>/header/project}" />
-                    <ObjectAttribute title="{i18n>SalesOrg}" text="{qsData>/header/salesOrg}" />
-                    <ObjectAttribute title="{i18n>DistributionChannel}"
-                        text="{qsData>/header/distributionChannel}" />
-                    <ObjectAttribute title="{i18n>Division}" text="{qsData>/header/division}" />
-                    <ObjectAttribute title="{i18n>Currency}" text="{qsData>/header/currency}" />
-                    <ObjectAttribute title="{i18n>ChangedByHeader}"
-                        text="{qsData>/header/changedBy}" />
-                    <ObjectAttribute title="{i18n>ChangedOn}"
-                        text="{ path: 'qsData>/header/changedOn', type: 'sap.ui.model.type.Date', formatOptions: { source: { pattern: 'yyyy-MM-dd' }, pattern: 'dd-MM-yyyy' } }" />
-                </l:Grid>
 
-                <fb:FilterBar id="idDetailsFilterBar"
-                    search=".onSearch"
-                    clear=".onClearFilters"
-                    showClearOnFB="true">
-                    <fb:filterItems>
-                        <fb:FilterItem name="Division" label="{i18n>Division}">
-                            <fb:control>
-                                <Select id="divisionFilter" selectedKey="{details>/divisionFilter}">
-                                    <core:Item key="" text="{i18n>Select}" />
-                                    <core:Item key="Civil" text="Civil" />
-                                    <core:Item key="MEP" text="MEP" />
-                                </Select>
-                            </fb:control>
-                        </fb:FilterItem>
-                        <fb:FilterItem name="ServiceDescription" label="{i18n>ServiceDescription}">
-                            <fb:control>
-                                <Input id="serviceDesc" placeholder="{i18n>Enter}"
-                                    value="{details>/serviceDesc}" />
-                            </fb:control>
-                        </fb:FilterItem>
-                        <fb:FilterItem name="ShowUpdated" label="{i18n>ShowUpdatedServices}">
-                            <fb:control>
-                                <CheckBox id="showUpdated" selected="{details>/showUpdatedServices}" />
-                            </fb:control>
-                        </fb:FilterItem>
-                    </fb:filterItems>
-                </fb:FilterBar>
-            </f:DynamicPageHeader>
-        </f:header>
-
-        <f:content>
-            <ui:TreeTable id="boqTree"
-                rows="{ path: 'qsData>/BoqItemSet', parameters: { arrayNames: ['Categories'] } }"
-                selectionMode="Single"
-                visibleRowCountMode="Auto"
-                ariaLabelledBy="pageTitle">
-                <ui:extension>
-                    <OverflowToolbar>
-                        <ToolbarSpacer />
-                        <Button text="{i18n>CollapseAll}" press=".onCollapseAll" />
-                        <Button text="{i18n>ExpandAll}" press=".onExpandAll" />
-                    </OverflowToolbar>
-                </ui:extension>
-                <ui:columns>
-                    <ui:Column width="8rem">
-                        <Label text="{i18n>ItemNumber}" />
-                        <ui:template>
-                            <Text text="{qsData>data}" wrapping="false" />
-                        </ui:template>
-                    </ui:Column>
-                    <ui:Column width="10rem">
+        <Panel class="sapUiSmallMargin" width="auto">
+            <!-- Filters -->
+            <HBox alignItems="Center" wrap="Wrap">
+                <VBox class="sapUiSmallMarginEnd sapUiSmallMarginBottom">
+                    <Label text="{i18n>Division}" />
+                    <Select id="ddivisionFilter"
+                        selectedKey="{details>/divisionFilter}"
+                        width="200px">
+                        <core:Item key="" text="{i18n>Select}" />
+                        <core:Item key="Civil" text="Civil" />
+                        <core:Item key="MEP" text="MEP" />
+                    </Select>
+                </VBox>
+                <VBox class="sapUiSmallMarginEnd sapUiSmallMarginBottom">
+                    <Label text="{i18n>ServiceDescription}" />
+                    <Input id="ssserviceDesc"
+                        value="{details>/serviceDesc}"
+                        placeholder="{i18n>Enter}"
+                        width="220px" />
+                </VBox>
+                <VBox class="sapUiSmallMarginEnd sapUiSmallMarginBottom"
+                    justifyContent="End">
+                    <CheckBox id="sshowUpdated"
+                        text="{i18n>ShowUpdatedServices}"
+                        selected="{details>/showUpdatedServices}" />
+                </VBox>
+            </HBox>
+            <!--========================================================
+            BOQ Standard Table
+            ==================================================================able -->
+            <Table
+                id="boqTable"
+                width="auto"
+                items="{qsData>/BoqItemSet}"
+                growing="true"
+                growingThreshold="100"
+                growingScrollToLoad="true">
+                <columns>
+                    <Column width="8rem">
+                        <Label text="{i18n>ItemNo}" />
+                    </Column>
+                    <Column width="10rem">
                         <Label text="{i18n>Division}" />
-                        <ui:template>
-                            <Text text="{= ${qsData>levelNo} === 2 ? ${qsData>divisionNo} : '' }"
-                                wrapping="false" />
-                        </ui:template>
-                    </ui:Column>
-                    <ui:Column width="20rem">
+                    </Column>
+                    <Column width="10rem">
                         <Label text="{i18n>ServiceDescription}" />
-                        <ui:template>
-                            <Text text="{= ${qsData>levelNo} >= 3 ? ${qsData>description} : '' }"
-                                wrapping="true" />
-                        </ui:template>
-                    </ui:Column>
-                    <ui:Column width="10rem">
+                    </Column>
+                    <Column width="10rem">
                         <Label text="{i18n>ContractualIndicator}" />
-                        <ui:template>
+                    </Column>
+                    <Column width="5rem">
+                        <Label text="{i18n>UOM}" />
+                    </Column>
+                    <Column width="8rem" hAlign="End">
+                        <Label text="{i18n>Quantity}" />
+                    </Column>
+                    <Column width="8rem" hAlign="End">
+                        <Label text="{i18n>Price}" />
+                    </Column>
+                    <Column width="8rem" hAlign="End">
+                        <Label text="{i18n>Amount}" />
+                    </Column>
+                    <Column width="8rem">
+                        <Label text="{i18n>WBS}" />
+                    </Column>
+                    <Column width="10rem" hAlign="End">
+                        <Label text="{i18n>QSQuantity}" />
+                    </Column>
+                    <Column width="5rem" hAlign="Center">
+                        <Label text="History" />
+                    </Column>
+                </columns>
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <Text text="{qsData>data}"
+                                wrapping="false" />
+                            <Text
+                                text="{= ${qsData>levelNo} === 2 ? ${qsData>divisionNo} : '' }"
+                                wrapping="false" />
+                            <Text
+                                text="{= ${qsData>levelNo} >= 3 ? ${qsData>description} : '' }"
+                                wrapping="true" />
                             <Text
                                 text="{= ${qsData>levelNo} === 4 ? ${qsData>ContractualIndicator} : '' }"
                                 wrapping="false" />
-                        </ui:template>
-                    </ui:Column>
-                    <ui:Column width="5rem">
-                        <Label text="{i18n>UOM}" />
-                        <ui:template>
-                            <Text text="{= ${qsData>levelNo} === 4 ? ${qsData>uom} : '' }"
+                            <Text
+                                text="{= ${qsData>levelNo} === 4 ? ${qsData>uom} : '' }"
                                 wrapping="false" />
-                        </ui:template>
-                    </ui:Column>
-                    <ui:Column width="8rem" hAlign="End">
-                        <Label text="{i18n>Quantity}" />
-                        <ui:template>
-                            <Text text="{= ${qsData>levelNo} === 4 ? ${qsData>Quantity} : '' }"
+                            <Text
+                                text="{= ${qsData>levelNo} === 4 ? ${qsData>Quantity} : '' }"
                                 wrapping="false" />
-                        </ui:template>
-                    </ui:Column>
-                    <ui:Column width="8rem" hAlign="End">
-                        <Label text="{i18n>Price}" />
-                        <ui:template>
-                            <Text text="{= ${qsData>levelNo} === 4 ? ${qsData>price} : '' }"
+                            <Text
+                                text="{= ${qsData>levelNo} === 4 ? ${qsData>price} : '' }"
                                 wrapping="false" />
-                        </ui:template>
-                    </ui:Column>
-                    <ui:Column width="8rem" hAlign="End">
-                        <Label text="{i18n>Amount}" />
-                        <ui:template>
-                            <Text text="{= ${qsData>levelNo} === 4 ? ${qsData>amount} : '' }"
+                            <Text
+                                text="{= ${qsData>levelNo} === 4 ? ${qsData>amount} : '' }"
                                 wrapping="false" />
-                        </ui:template>
-                    </ui:Column>
-                    <ui:Column width="8rem">
-                        <Label text="{i18n>WBS}" />
-                        <ui:template>
-                            <Text text="{= ${qsData>levelNo} === 2 ? ${qsData>WBS} : '' }"
+                            <Text
+                                text="{= ${qsData>levelNo} === 2 ? ${qsData>WBS} : '' }"
                                 wrapping="false" />
-                        </ui:template>
-                    </ui:Column>
-                    <ui:Column width="10rem" hAlign="End">
-                        <Label text="{i18n>QSQuantity}" />
-                        <ui:template>
-                            <Input value="{qsData>QsQuantity}" type="Number"
+                            <Input
+                                value="{qsData>QsQuantity}"
+                                type="Number"
                                 placeholder="{i18n>Enter}"
                                 enabled="{details>/isEditable}"
-                                visible="{= ${qsData>levelNo} === 4 }" />
-                        </ui:template>
-                    </ui:Column>
-                </ui:columns>
-            </ui:TreeTable>
-        </f:content>
-
-        <f:footer>
+                                visible="{details>/isEditable}" />
+                            <Button
+                                type="Transparent"
+                                icon="sap-icon://detail-view"
+                                tooltip="History"
+                                press="onHistoryPress" />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </Panel>
+        <footer>
             <OverflowToolbar>
                 <ToolbarSpacer />
                 <Button icon="sap-icon://upload-to-cloud" text="{i18n>Upload}"
@@ -183,6 +202,6 @@
                 <Button text="{i18n>Cancel}"
                     press=".onCancelEdit" visible="{details>/isEditable}" />
             </OverflowToolbar>
-        </f:footer>
-    </f:DynamicPage>
+        </footer>
+    </Page>
 </mvc:View>
